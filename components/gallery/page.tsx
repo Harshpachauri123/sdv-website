@@ -63,8 +63,16 @@ const GALLERY_ITEMS: GalleryItem[] = [
     description:
       'Hands-on technical training hub and live project development studio in Agra.',
   },
-  {
+   {
     id: '5',
+    title: 'SDV Edutech',
+    category: 'Office',
+    src: '/gate.jpg',
+    description:
+      'Hands-on technical training hub and live project development studio in Agra.',
+  },
+  {
+    id: '6',
     title: 'Celebrations of Diwali',
     category: 'Events & Workshops',
     src: '/rangoli.jpg',
@@ -72,7 +80,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
       'Automated analytics, performance tracking, and adaptive test modules for educators.',
   },
   {
-    id: '6',
+    id: '7',
     title: 'Diwali Celebrations ',
     category: 'Software & Web',
     src: '/celebrations.jpg',
@@ -80,7 +88,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
       'Streamlined admissions, attendance, fee management, and reporting for schools and colleges.',
   },
   {
-    id: '7',
+    id: '8',
     title: 'Moments That Matter',
     category: 'Events & Workshops',
     src: '/officetime.jpg',
