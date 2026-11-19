@@ -4,6 +4,51 @@ import Navbar from "@/components/Navbar";
 
 const capabilities = ["Custom software", "GIS & mapping", "Cloud modernization"];
 
+const serviceItems = [
+  {
+    title: "Custom Software Development",
+    category: "SOFTWARE",
+    image: "/softwareservices.jpg",
+    alt: "Custom software development services",
+    text: "We build reliable software around the way your organization works, from internal business tools to complete digital platforms. Our team can bring scattered workflows into one clear system, automate repetitive tasks, and keep information easier to manage. Each solution is designed to simplify daily work and grow with your needs.",
+  },
+  {
+    title: "UI/UX Design",
+    category: "DESIGN",
+    image: "/uiuxdesignservices.jpg",
+    alt: "User interface and experience design services",
+    text: "We shape clear, accessible digital experiences through thoughtful research, intuitive user journeys, and polished interfaces. From early wireframes to refined visual systems, we make products easier to understand and more comfortable to use across phones, tablets, and desktops.",
+  },
+  {
+    title: "Survey Management",
+    category: "FIELD OPERATIONS",
+    image: "/surveymanagementservices.jpg",
+    alt: "Survey management services",
+    text: "From survey planning and field data collection to validation and reporting, we help teams keep every stage organized. Clear workflows and careful data checks reduce errors, while useful reports make it easier to understand responses and plan the next steps.",
+  },
+  {
+    title: "GIS Solutions",
+    category: "MAPPING & DATA",
+    image: "/gissolutionservices.jpg",
+    alt: "GIS mapping and spatial data solutions",
+    text: "We bring location data to life with mapping, spatial analysis, and custom GIS tools. Combine information from different sources, view patterns on clear maps, and understand places, assets, and communities to support more informed planning and decisions.",
+  },
+  {
+    title: "Outsourcing Services",
+    category: "DEDICATED TEAMS",
+    image: "/outsourcingservices.png",
+    alt: "Technology outsourcing services",
+    text: "Extend your team with dependable technical and operational support. We match skilled people to your project needs, establish practical processes, and help keep delivery moving, whether you need support for a defined project or for ongoing day-to-day work.",
+  },
+  {
+    title: "Cleanliness & Sanitation Programs",
+    category: "COMMUNITY IMPACT",
+    image: "/cleanservices.png",
+    alt: "Cleanliness and sanitation program services",
+    text: "We support cleanliness initiatives with organized field execution, community awareness activities, and progress tracking. From coordinating local efforts to documenting outcomes, our approach helps teams build healthier surroundings and sustain cleaner public spaces over time.",
+  },
+];
+
 export default function ServiceHero() {
   return (
     <main className="service-page">
@@ -50,12 +95,33 @@ export default function ServiceHero() {
         <div className="service-overview-inner">
           <div className="service-overview-heading">
             <span>OUR EXPERTISE</span>
-            <h2 id="service-overview-heading">Services built around <em>real-world needs.</em></h2>
-            <p>From software and GIS to training and consulting, explore how we help teams move forward.</p>
+            <h2 id="service-overview-heading">The right expertise for <em>what comes next.</em></h2>
+            <p>Explore our services, each shaped around practical needs and measurable outcomes.</p>
           </div>
-          <figure className="service-overview-frame">
-            <Image src="/ourservices.png" alt="SDV Edutech services: software development, UI and UX design, survey management, GIS solutions, outsourcing, training, and Swachh Bharat consulting." width={1312} height={810} sizes="(max-width: 1200px) 94vw, 1160px" className="service-overview-image" />
-          </figure>
+          <div className="service-detail-list">
+            {serviceItems.map((service, index) => (
+              <article className="service-detail-row" key={service.title}>
+                <div className="service-detail-image-wrap">
+                  <Image
+                    src={service.image}
+                    alt={service.alt}
+                    fill
+                    sizes="(max-width: 760px) 100vw, 50vw"
+                    className="service-detail-image"
+                  />
+                  <span className="service-detail-number">0{index + 1}</span>
+                </div>
+                <div className="service-detail-copy">
+                  <span className="service-detail-category">{service.category}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <a href="/contact" className="service-detail-link">
+                    Discuss this service <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </main>
