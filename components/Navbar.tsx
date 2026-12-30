@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FiMoon, FiSun } from "react-icons/fi";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -46,7 +45,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isPackagesOpen, setIsPackagesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
 
@@ -57,19 +55,6 @@ export default function Navbar() {
     window.addEventListener("scroll", updateScrollState, { passive: true });
 
     return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem("sdv-theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const shouldUseDarkMode = savedTheme ? savedTheme === "dark" : prefersDark;
-
-    document.documentElement.classList.toggle("theme-dark", shouldUseDarkMode);
-    const syncThemeState = window.requestAnimationFrame(() => {
-      setIsDarkMode(shouldUseDarkMode);
-    });
-
-    return () => window.cancelAnimationFrame(syncThemeState);
   }, []);
 
   useEffect(() => {
@@ -101,126 +86,155 @@ export default function Navbar() {
     setIsPackagesOpen(false);
   };
 
-  const toggleTheme = () => {
-    const nextIsDarkMode =
-      !document.documentElement.classList.contains("theme-dark");
-    document.documentElement.classList.toggle("theme-dark", nextIsDarkMode);
-    window.localStorage.setItem("sdv-theme", nextIsDarkMode ? "dark" : "light");
-    setIsDarkMode(nextIsDarkMode);
+  const renderNavItem = (item: (typeof navItems)[number]) => {
+    const isActive = pathname === item.href;
+    return (
+      <li key={item.label}>
+        <a
+          href={item.href}
+          className={`inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 ${isActive
+              ? "bg-[#D0082B] text-white shadow-sm"
+              : "text-white/90 hover:bg-white/10 hover:text-white"
+            }`}
+          onClick={closeNavigation}
+        >
+          {item.label}
+        </a>
+      </li>
+    );
   };
 
-  const themeToggle = (
-    <button
-      type="button"
-      className="theme-toggle"
-      onClick={toggleTheme}
-      aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-      aria-pressed={isDarkMode}
-      title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-    >
-      {isDarkMode ? (
-        <FiSun className="h-5 w-5" aria-hidden="true" />
-      ) : (
-        <FiMoon className="h-5 w-5" aria-hidden="true" />
-      )}
-    </button>
-  );
-
-  const renderNavItem = (item: (typeof navItems)[number]) => (
-    <li key={item.label}>
-      <a
-        href={item.href}
-        className={`nav-button ${pathname === item.href ? 'active' : ''}`}
-        onClick={closeNavigation}
-      >
-        {item.label}
-      </a>
-    </li>
-  );
-
   return (
-    <div
-      className={`flex items-center flex-1 justify-between ml-8 navbar-content${isScrolled ? " navbar-scrolled" : ""}`}
-    >
-      <nav ref={navRef} className="showcase-nav mx-auto" aria-label="Main navigation">
-        <button
-          type="button"
-          className="mobile-menu-toggle"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-controls="primary-navigation"
-          aria-expanded={isOpen}
-          onClick={() => {
-            setIsOpen((open) => !open);
-            setIsPackagesOpen(false);
-          }}
+    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:px-6">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border px-5 py-3.5 backdrop-blur-xl transition-all duration-300 sm:px-7 sm:py-4 ${isScrolled
+            ? "border-white/20 bg-[#0B1E3A]/90 shadow-2xl"
+            : "border-white/15 bg-[#0B1E3A]/55 shadow-lg"
+          }`}
+      >
+        <a
+          href="/"
+          className="flex shrink-0 items-center"
+          aria-label="SDV Edutech Homepage"
         >
-          <span className={isOpen ? "menu-icon menu-icon-open" : "menu-icon"} aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-        </button>
-        {isOpen && (
+          <img
+            className="h-11 w-auto object-contain mix-blend-screen sm:h-12"
+            src="/logo-white.png"
+            alt="SDV Edutech Logo"
+          />
+        </a>
+
+        <nav ref={navRef} className="relative flex items-center" aria-label="Main navigation">
           <button
             type="button"
-            className="nav-drawer-backdrop"
-            aria-label="Close navigation menu"
-            onClick={closeNavigation}
-          />
-        )}
-        <ul
-          id="primary-navigation"
-          className={isOpen ? "nav-list nav-list-open" : "nav-list"}
-        >
-          {navItems.slice(0, 3).map(renderNavItem)}
-          <li className={`packages-menu-item${pathname.startsWith("/packages/") ? " packages-active" : ""}`}>
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 md:hidden"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-controls="primary-navigation"
+            aria-expanded={isOpen}
+            onClick={() => {
+              setIsOpen((open) => !open);
+              setIsPackagesOpen(false);
+            }}
+          >
+            <span className={isOpen ? "menu-icon menu-icon-open" : "menu-icon"} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
+
+          {isOpen && (
             <button
               type="button"
-              className={`nav-button packages-toggle${pathname.startsWith("/packages/") ? " active" : ""}`}
-              aria-expanded={isPackagesOpen}
-              aria-controls="packages-panel"
-              onClick={() => setIsPackagesOpen((open) => !open)}
-            >
-              Packages
-              <span className={isPackagesOpen ? "packages-chevron packages-chevron-open" : "packages-chevron"} aria-hidden="true" />
-            </button>
-            {isPackagesOpen && (
-              <div id="packages-panel" className="packages-dropdown">
-                {packageGroups.map((group) => (
-                  <section className="packages-group" key={group.label}>
-                    <h2>{group.label}</h2>
-                    <ul>
-                      {group.links.map((link) => (
-                        <li key={link.label}>
-                          <a
-                            href={link.href}
-                            onClick={closeNavigation}
-                          >
-                            {link.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
-              </div>
-            )}
-          </li>
-          {navItems.slice(3).map(renderNavItem)}
-          <li className="nav-theme-item">{themeToggle}</li>
-          <li className="mobile-drawer-signin">
-            <div className="mobile-drawer-actions">
-              {themeToggle}
-              <a href="/signin" className="signin-button" onClick={closeNavigation}>
+              className="fixed inset-0 z-40 bg-[#0B1E3A]/50 backdrop-blur-sm md:hidden"
+              aria-label="Close navigation menu"
+              onClick={closeNavigation}
+            />
+          )}
+
+          <ul
+            id="primary-navigation"
+            className={`${isOpen
+                ? "absolute right-0 top-14 z-50 flex w-72 flex-col gap-1.5 rounded-2xl border border-white/15 bg-[#0B1E3A]/95 p-4 shadow-2xl backdrop-blur-xl"
+                : "hidden"
+              } items-stretch md:static md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none`}
+          >
+            {navItems.slice(0, 3).map(renderNavItem)}
+
+            <li className="relative">
+              <button
+                type="button"
+                className={`inline-flex w-full items-center justify-between gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 md:w-auto ${pathname.startsWith("/packages/") || isPackagesOpen
+                    ? "bg-[#D0082B] text-white shadow-sm"
+                    : "text-white/90 hover:bg-white/10 hover:text-white"
+                  }`}
+                aria-expanded={isPackagesOpen}
+                aria-controls="packages-panel"
+                onClick={() => setIsPackagesOpen((open) => !open)}
+              >
+                Packages
+                <span
+                  className={`inline-block h-1.5 w-1.5 rotate-45 border-b border-r border-current transition-transform duration-200 ${isPackagesOpen ? "-translate-y-0.5 rotate-[225deg]" : "-translate-y-0.5"
+                    }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {isPackagesOpen && (
+                <div
+                  id="packages-panel"
+                  className="mt-2 grid gap-6 rounded-2xl border border-[#142E46]/15 bg-white p-6 text-[#0B1E3A] shadow-2xl md:fixed md:left-1/2 md:top-[76px] md:mt-0 md:w-[min(92vw,860px)] md:-translate-x-1/2 md:grid-cols-3"
+                >
+                  {packageGroups.map((group) => (
+                    <section key={group.label}>
+                      <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#D0082B]">
+                        {group.label}
+                      </h2>
+                      <ul className="space-y-1.5">
+                        {group.links.map((link) => (
+                          <li key={link.label}>
+                            <a
+                              href={link.href}
+                              onClick={closeNavigation}
+                              className={`block rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-150 ${pathname === link.href
+                                  ? "bg-[#D0082B]/10 text-[#D0082B]"
+                                  : "text-[#142E46] hover:bg-[#0B1E3A]/5 hover:text-[#D0082B]"
+                                }`}
+                            >
+                              {link.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              )}
+            </li>
+
+            {navItems.slice(3).map(renderNavItem)}
+
+            <li className="mt-2 flex items-center border-t border-white/10 pt-3 md:hidden">
+              <a
+                href="/signin"
+                className="inline-flex flex-1 items-center justify-center rounded-full border border-[#D0082B] bg-[#D0082B] px-5 py-2 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0B1E3A]"
+                onClick={closeNavigation}
+              >
                 Sign In
               </a>
-            </div>
-          </li>
-        </ul>
-      </nav>
-      <div className="navbar-actions hidden md:flex">
-        <a href="/signin" className="signin-button">Sign In</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="hidden shrink-0 items-center md:flex">
+          <a
+            href="/signin"
+            className="inline-flex items-center rounded-full border border-[#D0082B] bg-[#D0082B] px-5 py-2 text-sm font-semibold text-white transition-all duration-200 hover:border-white hover:bg-white hover:text-[#0B1E3A]"
+          >
+            Sign In
+          </a>
+        </div>
       </div>
-    </div>
+    </header>
   );
 }

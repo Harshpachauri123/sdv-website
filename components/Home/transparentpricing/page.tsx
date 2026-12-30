@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   FiCheckCircle,
@@ -185,28 +185,26 @@ const seoPricingData: PricingPlan[] = [
   },
 ];
 
-// Key Guarantees Data
-const guarantees = [
-  {
-    icon: <FiLock className="w-5 h-5 text-orange-500" />,
-    text: "Fixed-price contracts — no surprise invoices",
-  },
-  {
-    icon: <FiFileText className="w-5 h-5 text-purple-500" />,
-    text: "Detailed scope document before we start",
-  },
-  {
-    icon: <FiRefreshCw className="w-5 h-5 text-blue-500" />,
-    text: "Unlimited revisions until you're 100% happy",
-  },
-  {
-    icon: <FiShield className="w-5 h-5 text-emerald-500" />,
-    text: "Full source code ownership on delivery",
-  },
-];
+
 
 export default function TransparentPricing() {
   const [activeCategory, setActiveCategory] = useState("website");
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.08 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const activePricingData =
     activeCategory === "software"
       ? softwarePricingData
@@ -215,49 +213,59 @@ export default function TransparentPricing() {
         : websitePricingData;
 
   return (
-    <div className="min-h-screen bg-rose-50 text-slate-800 font-sans relative py-16 px-4 sm:px-6 lg:px-8 selection:bg-orange-500 selection:text-white">
+    <div
+      ref={sectionRef}
+      className="min-h-screen bg-white text-[#0B1E3A] font-sans relative py-16 px-4 sm:px-6 lg:px-8 selection:bg-[#D0082B] selection:text-white"
+    >
       {/* Background Grid Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40 pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(20,46,70,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,46,70,0.08)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-60 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10 space-y-16">
-        
+
         {/* HEADER SECTION */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-600 font-bold text-xs uppercase tracking-wider">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+        <div
+          className="text-center space-y-4 max-w-3xl mx-auto"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? "translate3d(0, 0, 0)" : "translate3d(0, 36px, 0)",
+            transition:
+              "opacity 0.7s ease-out 0.05s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s",
+          }}
+        >
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#D0082B]/5 border border-[#D0082B]/25 text-[#D0082B] font-bold text-xs uppercase tracking-wider">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D0082B]"></span>
             <span>TRANSPARENT PRICING</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#0B1E3A] tracking-tight">
             Simple Pricing, <br />
-            <span className="text-orange-500">No Hidden Costs</span>
+            <span className="text-[#D0082B]">No Hidden Costs</span>
           </h1>
-          <p className="text-slate-500 text-base sm:text-lg leading-relaxed">
+          <p className="text-[#142E46] text-base sm:text-lg leading-relaxed">
             Fixed pricing on every project. You know exactly what you&apos;re paying before we start — no surprises, no scope creep charges.
           </p>
         </div>
 
         {/* CATEGORY TABS */}
-        <div className="flex justify-center items-center">
-          <div className="inline-flex p-1.5 bg-white rounded-full border border-slate-200 shadow-sm overflow-x-auto max-w-full space-x-1">
+        <div
+          className="flex justify-center items-center"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? "translate3d(0, 0, 0)" : "translate3d(0, 32px, 0)",
+            transition:
+              "opacity 0.65s ease-out 0.14s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s",
+          }}
+        >
+          <div className="inline-flex p-1.5 bg-white rounded-full border border-[#142E46]/15 shadow-sm overflow-x-auto max-w-full space-x-1">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
               return (
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-                    isActive
-                      ? cat.id === "software"
-                        ? "bg-indigo-700 text-white shadow-md shadow-indigo-700/20"
-                        : cat.id === "seo"
-                          ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
-                          : "bg-orange-500 text-white shadow-md shadow-orange-500/20"
-                      : cat.id === "software"
-                        ? "text-slate-600 hover:bg-indigo-700 hover:text-white hover:shadow-md hover:shadow-indigo-700/20"
-                        : cat.id === "seo"
-                          ? "text-slate-600 hover:bg-emerald-600 hover:text-white hover:shadow-md hover:shadow-emerald-600/20"
-                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                  }`}
+                  className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 whitespace-nowrap ${isActive
+                      ? "bg-[#D0082B] text-white shadow-md shadow-[#D0082B]/20"
+                      : "text-[#142E46] hover:bg-[#0B1E3A]/5 hover:text-[#0B1E3A]"
+                    }`}
                 >
                   {cat.label}
                 </button>
@@ -268,144 +276,122 @@ export default function TransparentPricing() {
 
         {/* PRICING CARDS GRID */}
         <div
-          className={`grid grid-cols-1 items-stretch gap-8 pt-4 ${
-            activePricingData.length === 2
-              ? "mx-auto max-w-5xl lg:grid-cols-2"
-              : "lg:grid-cols-3"
-          }`}
+          className={`mx-auto grid grid-cols-1 items-stretch gap-5 pt-4 ${activePricingData.length === 2
+              ? "max-w-3xl lg:grid-cols-2"
+              : "max-w-5xl lg:grid-cols-3"
+            }`}
         >
-            {activePricingData.map((plan) => (
-              <div
-                key={`${activeCategory}-${plan.badge}`}
-                className={`relative flex flex-col justify-between rounded-3xl bg-white p-8 transition-all duration-300 ${
-                  plan.accent
-                    ? plan.accent === "violet"
-                      ? "border border-indigo-700 shadow-xl"
-                      : "border border-emerald-600 shadow-xl"
-                    : plan.isPopular
-                      ? "z-10 scale-100 border-2 border-orange-500 shadow-2xl lg:-translate-y-2"
-                      : "border border-slate-200 shadow-md hover:border-orange-300 hover:shadow-xl"
+          {activePricingData.map((plan, index) => (
+            <div
+              key={`${activeCategory}-${plan.badge}`}
+              style={{
+                opacity: inView ? 1 : 0,
+                transform: inView ? "translate3d(0, 0, 0)" : "translate3d(0, 42px, 0)",
+                transition: `opacity 0.7s ease-out ${0.18 + index * 0.1}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${0.18 + index * 0.1}s`,
+              }}
+              className={`relative flex flex-col justify-between rounded-2xl bg-white p-6 ${plan.isPopular
+                  ? "z-10 scale-100 border-2 border-[#D0082B] shadow-2xl lg:-translate-y-2"
+                  : "border border-[#142E46]/15 shadow-md hover:border-[#D0082B] hover:shadow-xl"
                 }`}
-              >
-                {/* Popular Tag Badge */}
-                {plan.isPopular && (
-                  plan.accent && plan.isPopular ? (
-                    <div className="mb-4 flex items-center justify-between">
-                      <span className={`inline-flex items-center rounded-full px-4 py-1 text-xs font-black uppercase tracking-wider text-white ${plan.accent === "violet" ? "bg-indigo-800" : "bg-emerald-700"}`}>
-                        ⚡ {plan.popularTag}
-                      </span>
-                      <span className={`grid h-10 w-10 place-items-center rounded-full text-white ${plan.accent === "violet" ? "bg-indigo-700" : "bg-emerald-600"}`}>
-                        <FiArrowRight className="h-5 w-5 -rotate-45" aria-hidden="true" />
-                      </span>
-                    </div>
-                  ) : (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 transform">
-                      <span className="inline-flex items-center rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-1 text-xs font-black uppercase tracking-wider text-white shadow-md">
-                        ⚡ {plan.popularTag}
-                      </span>
-                    </div>
-                  )
-                )}
-
-                <div>
-                  {/* Card Header */}
-                  <div className="space-y-2">
-                    <span className={`text-xs font-bold tracking-widest uppercase ${plan.accent === "violet" ? "text-indigo-700" : plan.accent === "green" ? "text-emerald-700" : "text-slate-400"}`}>
-                      {plan.badge}
+            >
+              {/* Popular Tag Badge */}
+              {plan.isPopular && (
+                plan.accent && plan.isPopular ? (
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="inline-flex items-center rounded-full bg-[#0B1E3A] px-4 py-1 text-xs font-black uppercase tracking-wider text-white">
+                      ⚡ {plan.popularTag}
                     </span>
-                    <div className="flex items-baseline space-x-2">
-                      <span className={`text-4xl font-extrabold tracking-tight ${plan.accent === "violet" ? "text-indigo-700" : plan.accent === "green" ? "text-emerald-700" : "text-slate-900"}`}>
-                        {plan.price}
-                      </span>
-                      <span className="text-xs text-slate-400 font-medium">
-                        {plan.period}
-                      </span>
-                    </div>
-                    <p className="text-sm text-slate-500 leading-relaxed pt-2 min-h-[48px]">
-                      {plan.description}
-                    </p>
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-[#D0082B] text-white">
+                      <FiArrowRight className="h-5 w-5 -rotate-45" aria-hidden="true" />
+                    </span>
                   </div>
+                ) : (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 transform">
+                    <span className="inline-flex items-center rounded-full bg-[#D0082B] px-4 py-1 text-xs font-black uppercase tracking-wider text-white shadow-md">
+                      ⚡ {plan.popularTag}
+                    </span>
+                  </div>
+                )
+              )}
 
-                  {/* CTA Button with Page Navigation Link */}
-                  <div className="my-6">
-                    <Link
-                      href={plan.ctaHref}
-                      className={`w-full py-3.5 px-6 rounded-2xl font-bold transition-all duration-200 flex items-center justify-center space-x-2 shadow-sm ${
-                        plan.accent === "violet"
-                          ? "bg-indigo-700 text-white shadow-lg shadow-indigo-700/20 hover:bg-indigo-800"
-                          : plan.accent === "green"
-                            ? "bg-emerald-600 text-white shadow-lg shadow-emerald-600/20 hover:bg-emerald-700"
-                            : plan.isPopular
-                            ? "bg-orange-500 text-white shadow-lg shadow-orange-500/30 hover:bg-orange-600 hover:shadow-orange-500/40"
-                            : "bg-slate-100 text-slate-800 hover:bg-orange-500 hover:text-white hover:shadow-lg hover:shadow-orange-500/30"
+              <div>
+                {/* Card Header */}
+                <div className="space-y-2">
+                  <span className="text-xs font-bold tracking-widest uppercase text-[#D0082B]">
+                    {plan.badge}
+                  </span>
+                  <div className="flex items-baseline space-x-2">
+                    <span className="text-3xl font-extrabold tracking-tight text-[#0B1E3A]">
+                      {plan.price}
+                    </span>
+                    <span className="text-xs text-[#142E46]/70 font-medium">
+                      {plan.period}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#142E46] leading-relaxed pt-1 min-h-[40px]">
+                    {plan.description}
+                  </p>
+                </div>
+
+                {/* CTA Button with Page Navigation Link */}
+                <div className="my-4">
+                  <Link
+                    href={plan.ctaHref}
+                    className={`w-full py-2.5 px-5 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center space-x-2 shadow-sm ${plan.isPopular
+                        ? "bg-[#D0082B] text-white shadow-lg shadow-[#D0082B]/25 hover:bg-[#0B1E3A]"
+                        : "bg-[#0B1E3A] text-white hover:bg-[#D0082B]"
                       }`}
-                    >
-                      <span>{plan.ctaText}</span>
-                      <FiArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
+                  >
+                    <span>{plan.ctaText}</span>
+                    <FiArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
 
-                  {/* Features List */}
-                  <div className="space-y-3 pt-2">
-                    {/* Included Features */}
-                    {plan.included.map((item, i) => (
-                      <div key={i} className="flex items-start space-x-3 text-sm text-slate-700">
-                        <FiCheckCircle className={`mt-0.5 h-4 w-4 flex-shrink-0 ${plan.accent === "violet" ? "text-indigo-700" : plan.accent === "green" ? "text-emerald-600" : "text-orange-500"}`} />
-                        <span>{item}</span>
-                      </div>
-                    ))}
+                {/* Features List */}
+                <div className="space-y-2 pt-1">
+                  {/* Included Features */}
+                  {plan.included.map((item, i) => (
+                    <div key={i} className="flex items-start space-x-2.5 text-xs text-[#0B1E3A]">
+                      <FiCheckCircle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#D0082B]" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
 
-                    {/* Not Included Features */}
-                    {plan.notIncluded.map((item, i) => (
-                      <div key={i} className="flex items-start space-x-3 text-sm text-slate-400 line-through">
-                        <FiXCircle className="w-4 h-4 text-slate-300 mt-0.5 flex-shrink-0" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
+                  {/* Not Included Features */}
+                  {plan.notIncluded.map((item, i) => (
+                    <div key={i} className="flex items-start space-x-2.5 text-xs text-[#142E46]/45 line-through">
+                      <FiXCircle className="w-3.5 h-3.5 text-[#142E46]/35 mt-0.5 flex-shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
-        </div>
-
-        {/* SECTION: GUARANTEES BAR */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {guarantees.map((g, idx) => (
-            <div
-              key={idx}
-              className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center space-x-4 hover:shadow-md transition-shadow"
-            >
-              <div className="p-3 bg-slate-50 rounded-xl flex-shrink-0">
-                {g.icon}
-              </div>
-              <p className="text-sm font-semibold text-slate-700 leading-snug">
-                {g.text}
-              </p>
             </div>
           ))}
         </div>
 
+
         {/* SECTION: BOTTOM CUSTOM QUOTE BANNER */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="bg-[#0B1E3A] rounded-3xl border border-[#142E46] p-8 sm:p-10 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center lg:text-left">
-            <h3 className="text-2xl font-extrabold text-slate-900">
+            <h3 className="text-2xl font-extrabold text-white">
               Not sure which package fits you?
             </h3>
-            <p className="text-slate-500 text-sm max-w-xl">
+            <p className="text-white/75 text-sm max-w-xl">
               Tell us your requirements — we&apos;ll recommend the right package and give you a detailed quote in 24 hours.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
             <Link
               href="/contact"
-              className="w-full sm:w-auto px-7 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-2xl shadow-lg shadow-orange-500/20 transition-all text-center flex items-center justify-center space-x-2"
+              className="w-full sm:w-auto px-7 py-3.5 bg-[#D0082B] hover:bg-white hover:text-[#0B1E3A] text-white font-bold rounded-2xl transition-all text-center flex items-center justify-center space-x-2"
             >
               <span>Get a Custom Quote</span>
               <FiArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/packages"
-              className="w-full sm:w-auto px-7 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-2xl transition-all text-center flex items-center justify-center space-x-2"
+              className="w-full sm:w-auto px-7 py-3.5 bg-[#142E46] hover:bg-[#D0082B] text-white border border-white/20 font-bold rounded-2xl transition-all text-center flex items-center justify-center space-x-2"
             >
               <span>See All Packages</span>
               <FiArrowRight className="w-4 h-4" />

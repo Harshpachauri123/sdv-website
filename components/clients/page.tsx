@@ -1,8 +1,7 @@
-﻿"use client";
+"use client";
 
 import Image from 'next/image';
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
 import { ArrowUpRight, Building2, ChevronRight, ShieldCheck, Sparkles } from 'lucide-react';
 
 const clients = [
@@ -61,13 +60,6 @@ export default function ClientsPage() {
       <div aria-hidden="true" className="pointer-events-none absolute -left-28 top-36 z-0 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl motion-safe:animate-[clients-bg-drift_16s_ease-in-out_infinite]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-[42%] z-0 h-96 w-96 rounded-full bg-blue-400/15 blur-3xl motion-safe:animate-[clients-bg-drift_20s_ease-in-out_infinite_reverse]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 left-[28%] z-0 h-80 w-80 rounded-full bg-teal-300/15 blur-3xl motion-safe:animate-[clients-bg-drift_18s_ease-in-out_infinite]" />
-
-      <header className="showcase-header services-header">
-        <Link href="/" className="showcase-logo" aria-label="SDV Edutech homepage">
-          <Image className="brand-logo" src="/logo.png" alt="SDV Edutech" width={170} height={60} priority />
-        </Link>
-        <Navbar />
-      </header>
 
       <section className="relative z-10 mx-auto max-w-6xl px-5 pb-10 pt-28 text-center sm:px-8 sm:pb-12 sm:pt-32 lg:px-12">
         <nav className="mb-6 flex items-center justify-center gap-2 text-xs font-medium text-slate-500 sm:text-sm" aria-label="Breadcrumb">

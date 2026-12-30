@@ -1,5 +1,4 @@
-﻿import ContactForm from './ContactForm';
-import Navbar from '@/components/Navbar';
+import ContactForm from './ContactForm';
 
 const contactDetails = [
   {
@@ -34,13 +33,6 @@ const contactDetails = [
 export default function ContactPage() {
   return (
     <div className="contact-page">
-      <header className="showcase-header contact-header">
-        <a href="/" className="showcase-logo" aria-label="SDV Edutech Homepage">
-          <img className="brand-logo" src="/logo.png" alt="SDV Edutech Logo" />
-        </a>
-        <Navbar />
-      </header>
-
       <main className="contact-main">
         <div className="contact-intro">
           <span className="contact-kicker">CONTACT SDV EDUTECH</span>

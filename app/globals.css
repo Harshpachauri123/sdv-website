@@ -5810,3 +5810,116 @@ html.theme-dark .gallery-page .hover\:bg-indigo-50\/60:hover {
     transition: none;
   }
 }
+
+/* Testimonials continuous vertical marquee */
+@keyframes testimonials-ttb {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes testimonials-btt {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.testimonials-track-ttb {
+  animation: testimonials-ttb 28s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.testimonials-track-btt {
+  animation: testimonials-btt 28s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.testimonials-track-ttb:hover,
+.testimonials-track-btt:hover {
+  animation-play-state: paused;
+}
+
+/* Our Clients continuous horizontal marquees */
+@keyframes clients-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes clients-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.clients-track-rtl {
+  animation: clients-rtl 30s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.clients-track-ltr {
+  animation: clients-ltr 30s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.clients-track-rtl:hover,
+.clients-track-ltr:hover {
+  animation-play-state: paused;
+}
+
+/* Services continuous horizontal marquee */
+@keyframes services-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.services-track-marquee {
+  animation: services-marquee 32s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.services-track-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Home Page Fade In Up Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+}
+
+.reveal-item.reveal-visible {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

@@ -1,5 +1,4 @@
-﻿import React from 'react';
-import Navbar from '@/components/Navbar';
+import React from 'react';
 
 interface AboutPageProps {
   imageSrc?: string;
@@ -29,13 +28,6 @@ export default function AboutPage({ imageSrc = '/about.png' }: AboutPageProps) {
         aria-hidden="true"
       />
 
-      {/* Header */}
-      <header className="showcase-header about-header">
-        <a href="/" className="showcase-logo" aria-label="SDV Edutech Homepage">
-          <img className="brand-logo" src="/logo.png" alt="SDV Edutech Logo" />
-        </a>
-        <Navbar />
-      </header>
 
       {/* Main Content */}
       <main className="about-content">
@@ -43,7 +35,7 @@ export default function AboutPage({ imageSrc = '/about.png' }: AboutPageProps) {
         <section className="about-copy" aria-labelledby="about-heading">
           <p className="about-eyebrow">ABOUT THE COMPANY</p>
           <h1 id="about-heading" className="about-company-name">
-            SDV EDUTECH PVT. LTD. 
+            SDV EDUTECH PVT. LTD.
           </h1>
           <p className="about-description">
             Since 2021, 4+ years of excellence — Sdv Edutech empowers organizations with technology, geospatial intelligence, and data-driven solutions for sustainable growth.
@@ -75,7 +67,7 @@ export default function AboutPage({ imageSrc = '/about.png' }: AboutPageProps) {
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] opacity-50 pointer-events-none" />
 
           <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center z-10">
-            
+
             {/* Left Story Text */}
             <div className="lg:col-span-7 flex flex-col items-start text-left space-y-4">
               <span className="text-xs font-semibold tracking-widest text-indigo-600 uppercase">
@@ -95,7 +87,7 @@ export default function AboutPage({ imageSrc = '/about.png' }: AboutPageProps) {
             {/* Right Stats Grid (4 Boxes) */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-4 w-full">
               {stats.map((stat) => (
-                <div 
+                <div
                   key={stat.label}
                   className="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-center transition-all hover:shadow-md"
                 >

@@ -1,27 +1,29 @@
-﻿import HomePage from "@/components/Home/homepage/page";
+import HomePage from "@/components/Home/homepage/page";
 import WhoWeAre from "@/components/Home/whoweare/page";
-import OurClients from "@/components/Home/ourclients/page";  
-import Navbar from "@/components/Navbar";
+import HomeServices from "@/components/Home/services/page";
+import HowWeWork from "@/components/Home/howwework/page";
+import OurClients from "@/components/Home/ourclients/page";
 import TechStackSection from "@/components/Home/techstack/page";
-import Team from "@/components/Home/team/page";
-import TransparentPricing from "@/components/Home/transparentpricing/page"; 
+import TransparentPricing from "@/components/Home/transparentpricing/page";
+import TestimonialsSection from "@/components/Home/testimonials/page";
+import FaqSection from "@/components/Home/faq/page";
+import IndustriesSection from "@/components/Home/industries/page";
 import GallerySlider from "@/components/Home/galleryslider/page";
 
 export default function Home() {
   return (
     <div>
-      <header className="showcase-header home-shared-header">
-        <a href="/" className="showcase-logo" aria-label="SDV Edutech Homepage">
-          <img className="brand-logo" src="/logo.png" alt="SDV Edutech Logo" />
-        </a>
-        <Navbar />
-      </header>
+
       <HomePage />
       <WhoWeAre />
+      <HomeServices />
+      <HowWeWork />
       <OurClients />
       <TechStackSection />
-      <Team />
+      <IndustriesSection />
       <TransparentPricing />
+      <TestimonialsSection />
+      <FaqSection />
       <GallerySlider />
     </div>
   );

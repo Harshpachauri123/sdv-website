@@ -1,8 +1,7 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
-import Navbar from '@/components/Navbar';
 import { useState, type FormEvent } from 'react';
 import { 
   ArrowDownRight, 
@@ -107,13 +106,6 @@ export default function CareerPage() {
 
   return (
     <main className="career-page relative">
-      <header className="showcase-header services-header career-fixed-nav">
-        <a href="/" className="showcase-logo" aria-label="SDV Edutech Homepage">
-          <img className="brand-logo" src="/logo.png" alt="SDV Edutech Logo" />
-        </a>
-        <Navbar />
-      </header>
-
       {/* Hero Section */}
       <section className="career-hero" aria-labelledby="career-title">
         <div className="career-orb career-orb-one" />

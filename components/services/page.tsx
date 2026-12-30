@@ -1,6 +1,5 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import { ArrowRight, Check, ChevronRight, Code2, MapPinned, Sparkles } from "lucide-react";
-import Navbar from "@/components/Navbar";
 
 const capabilities = ["Custom software", "GIS & mapping", "Cloud modernization"];
 
@@ -52,13 +51,6 @@ const serviceItems = [
 export default function ServiceHero() {
   return (
     <main className="service-page">
-      <header className="showcase-header services-header">
-        <a href="/" className="showcase-logo" aria-label="SDV Edutech Homepage">
-          <img className="brand-logo" src="/logo.png" alt="SDV Edutech Logo" />
-        </a>
-        <Navbar />
-      </header>
-
       <section className="service-hero" aria-labelledby="services-heading">
         <div className="service-grid-bg" aria-hidden="true" />
         <div className="service-orb service-orb-one" aria-hidden="true" />

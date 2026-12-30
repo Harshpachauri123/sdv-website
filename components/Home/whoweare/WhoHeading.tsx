@@ -1,44 +1,37 @@
-﻿"use client";
+"use client";
 
-import { useEffect, useState } from "react";
-
-const words = ["Technology", "for", "a", "smarter,", "more", "connected", "future."];
+import { useEffect, useRef, useState } from "react";
 
 export default function WhoHeading() {
-  const [hiddenThrough, setHiddenThrough] = useState(-1);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = headingRef.current;
+    if (!el) return;
 
-    let current = -1;
-    let timer: number;
-    const tick = () => {
-      if (current >= words.length - 1) {
-        current = -1;
-        setHiddenThrough(-1);
-        timer = window.setTimeout(tick, 2000);
-        return;
-      }
-      current += 1;
-      setHiddenThrough(current);
-      timer = window.setTimeout(tick, 500);
-    };
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.2 }
+    );
 
-    timer = window.setTimeout(tick, 2000);
-    return () => window.clearTimeout(timer);
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <h2 id="who-heading" aria-label="Technology for a smarter, more connected future.">
-      {words.map((word, index) => (
-        <span
-          key={word}
-          aria-hidden="true"
-          className={`who-title-word${index >= 4 ? " who-title-word-accent" : ""}${index <= hiddenThrough ? " who-title-word-hidden" : ""}`}
-        >
-          {word}
-        </span>
-      ))}
+    <h2
+      ref={headingRef}
+      id="who-heading"
+      style={{
+        opacity: inView ? 1 : 0,
+        transform: inView ? "translate3d(0, 0, 0)" : "translate3d(0, 38px, 0)",
+        transition:
+          "opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+    >
+      Technology for a smarter,{" "}
+      <span className="text-[#D0082B]">more connected future.</span>
     </h2>
   );
 }
