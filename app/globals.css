@@ -5923,3 +5923,13 @@ html.theme-dark .gallery-page .hover\:bg-indigo-50\/60:hover {
 .reveal-item.reveal-visible {
   animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* Custom cursor enabled only on desktop fine-pointer devices */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body,
+  body a,
+  body button,
+  body [role="button"] {
+    cursor: none !important;
+  }
+}

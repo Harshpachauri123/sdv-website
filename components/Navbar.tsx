@@ -2,15 +2,27 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import {
+  BsBoxArrowInRight,
+  BsBoxSeam,
+  BsBriefcase,
+  BsChevronDown,
+  BsEnvelope,
+  BsHouseDoor,
+  BsImages,
+  BsInfoCircle,
+  BsPeople,
+  BsPersonWorkspace,
+} from "react-icons/bs";
 
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Clients", href: "/clients" },
-  { label: "Careers", href: "/careers" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/", icon: BsHouseDoor },
+  { label: "About", href: "/about", icon: BsInfoCircle },
+  { label: "Services", href: "/services", icon: BsBriefcase },
+  { label: "Clients", href: "/clients", icon: BsPeople },
+  { label: "Careers", href: "/careers", icon: BsPersonWorkspace },
+  { label: "Gallery", href: "/gallery", icon: BsImages },
+  { label: "Contact", href: "/contact", icon: BsEnvelope },
 ];
 
 const packageGroups = [
@@ -88,16 +100,22 @@ export default function Navbar() {
 
   const renderNavItem = (item: (typeof navItems)[number]) => {
     const isActive = pathname === item.href;
+    const Icon = item.icon;
     return (
       <li key={item.label}>
         <a
           href={item.href}
-          className={`inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 ${isActive
+          className={`group inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 ${isActive
               ? "bg-[#D0082B] text-white shadow-sm"
               : "text-white/90 hover:bg-white/10 hover:text-white"
             }`}
           onClick={closeNavigation}
         >
+          <Icon
+            className={`h-4 w-4 transition-colors duration-200 ${isActive ? "text-white" : "text-white/75 group-hover:text-[#D0082B]"
+              }`}
+            aria-hidden="true"
+          />
           {item.label}
         </a>
       </li>
@@ -164,7 +182,7 @@ export default function Navbar() {
             <li className="relative">
               <button
                 type="button"
-                className={`inline-flex w-full items-center justify-between gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 md:w-auto ${pathname.startsWith("/packages/") || isPackagesOpen
+                className={`group inline-flex w-full items-center justify-between gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-200 md:w-auto ${pathname.startsWith("/packages/") || isPackagesOpen
                     ? "bg-[#D0082B] text-white shadow-sm"
                     : "text-white/90 hover:bg-white/10 hover:text-white"
                   }`}
@@ -172,9 +190,20 @@ export default function Navbar() {
                 aria-controls="packages-panel"
                 onClick={() => setIsPackagesOpen((open) => !open)}
               >
-                Packages
-                <span
-                  className={`inline-block h-1.5 w-1.5 rotate-45 border-b border-r border-current transition-transform duration-200 ${isPackagesOpen ? "-translate-y-0.5 rotate-[225deg]" : "-translate-y-0.5"
+                <span className="inline-flex items-center gap-2">
+                  <BsBoxSeam
+                    className={`h-4 w-4 transition-colors duration-200 ${pathname.startsWith("/packages/") || isPackagesOpen
+                        ? "text-white"
+                        : "text-white/75 group-hover:text-[#D0082B]"
+                      }`}
+                    aria-hidden="true"
+                  />
+                  Packages
+                </span>
+                <BsChevronDown
+                  className={`h-3.5 w-3.5 transition-all duration-200 ${isPackagesOpen
+                      ? "rotate-180 text-white"
+                      : "text-white/75 group-hover:text-[#D0082B]"
                     }`}
                   aria-hidden="true"
                 />
@@ -229,8 +258,12 @@ export default function Navbar() {
         <div className="hidden shrink-0 items-center md:flex">
           <a
             href="/signin"
-            className="inline-flex items-center rounded-full border border-[#D0082B] bg-[#D0082B] px-5 py-2 text-sm font-semibold text-white transition-all duration-200 hover:border-white hover:bg-white hover:text-[#0B1E3A]"
+            className="group inline-flex items-center gap-2 rounded-full border border-[#D0082B] bg-[#D0082B] px-5 py-2 text-sm font-semibold text-white transition-all duration-200 hover:border-white hover:bg-white hover:text-[#0B1E3A]"
           >
+            <BsBoxArrowInRight
+              className="h-4 w-4 transition-colors duration-200 group-hover:text-[#D0082B]"
+              aria-hidden="true"
+            />
             Sign In
           </a>
         </div>

@@ -9,6 +9,7 @@ import TestimonialsSection from "@/components/Home/testimonials/page";
 import FaqSection from "@/components/Home/faq/page";
 import IndustriesSection from "@/components/Home/industries/page";
 import GallerySlider from "@/components/Home/galleryslider/page";
+import CtaBanner from "@/components/Home/ctabanner/page";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
       <TestimonialsSection />
       <FaqSection />
       <GallerySlider />
+      <CtaBanner />
     </div>
   );
 }

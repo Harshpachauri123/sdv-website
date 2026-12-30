@@ -211,6 +211,18 @@ export default function HomeServices() {
                         </div>
                       </div>
 
+
+                      {/* Footer Divider + Explore Link */}
+                      <div className="mx-5 flex items-center justify-center border-t border-[#142E46]/15 py-3.5">
+                        <Link
+                          href="/services"
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-xs font-semibold text-[#D0082B] transition-colors hover:text-[#0B1E3A]"
+                        >
+                          Explore Service →
+                        </Link>
+                      </div>
+
                     </div>
 
                     {/* Back Face */}
@@ -232,10 +244,10 @@ export default function HomeServices() {
                       <div className="mx-4 grid grid-cols-3 divide-x divide-[#142E46]/15 py-3 text-center">
                         {service.tags.map((tag, tagIdx) => (
                           <div key={tag} className="px-1.5">
-                            <span className="block text-sm font-bold text-[#D0082B]">
+                            <span className="block text-md font-bold text-[#D0082B]">
                               0{tagIdx + 1}
                             </span>
-                            <span className="mt-0.5 block text-[11px] font-medium leading-tight text-[#142E46]">
+                            <span className="mt-0.5 block text-[12px] font-medium leading-tight text-[#142E46]">
                               {tag}
                             </span>
                           </div>

@@ -17,25 +17,27 @@ interface TechItem {
   name: string;
   category: 'frontend' | 'backend';
   icon: React.ReactNode;
+  brandColor: string;
 }
 
 const technologies: TechItem[] = [
-  { name: 'React.js', category: 'frontend', icon: <SiReact className="text-4xl" /> },
-  { name: 'Next.js', category: 'frontend', icon: <SiNextdotjs className="text-4xl" /> },
-  { name: 'TypeScript', category: 'frontend', icon: <SiTypescript className="text-4xl" /> },
-  { name: 'JavaScript', category: 'frontend', icon: <SiJavascript className="text-4xl" /> },
-  { name: 'Tailwind CSS', category: 'frontend', icon: <SiTailwindcss className="text-4xl" /> },
-  { name: 'TanStack Query', category: 'frontend', icon: <FaFire className="text-4xl" /> },
-  { name: 'TanStack Table', category: 'frontend', icon: <FaTable className="text-4xl" /> },
-  { name: 'Zustand', category: 'frontend', icon: <FaBox className="text-4xl" /> },
-  { name: 'Zod', category: 'frontend', icon: <FaShieldAlt className="text-4xl" /> },
-  { name: 'Node.js', category: 'backend', icon: <SiNodedotjs className="text-4xl" /> },
-  { name: 'NestJS', category: 'backend', icon: <SiNestjs className="text-4xl" /> },
-  { name: 'FastAPI', category: 'backend', icon: <SiFastapi className="text-4xl" /> },
+  { name: 'React.js', category: 'frontend', icon: <SiReact className="text-4xl" />, brandColor: '#61DAFB' },
+  { name: 'Next.js', category: 'frontend', icon: <SiNextdotjs className="text-4xl" />, brandColor: '#FFFFFF' },
+  { name: 'TypeScript', category: 'frontend', icon: <SiTypescript className="text-4xl" />, brandColor: '#3178C6' },
+  { name: 'JavaScript', category: 'frontend', icon: <SiJavascript className="text-4xl" />, brandColor: '#F7DF1E' },
+  { name: 'Tailwind CSS', category: 'frontend', icon: <SiTailwindcss className="text-4xl" />, brandColor: '#38BDF8' },
+  { name: 'TanStack Query', category: 'frontend', icon: <FaFire className="text-4xl" />, brandColor: '#FF4154' },
+  { name: 'TanStack Table', category: 'frontend', icon: <FaTable className="text-4xl" />, brandColor: '#6366F1' },
+  { name: 'Zustand', category: 'frontend', icon: <FaBox className="text-4xl" />, brandColor: '#D97706' },
+  { name: 'Zod', category: 'frontend', icon: <FaShieldAlt className="text-4xl" />, brandColor: '#3E67B1' },
+  { name: 'Node.js', category: 'backend', icon: <SiNodedotjs className="text-4xl" />, brandColor: '#5FA04E' },
+  { name: 'NestJS', category: 'backend', icon: <SiNestjs className="text-4xl" />, brandColor: '#E0234E' },
+  { name: 'FastAPI', category: 'backend', icon: <SiFastapi className="text-4xl" />, brandColor: '#009688' },
 ];
 
 export default function TechStackSection() {
   const [activeTab, setActiveTab] = useState<'all' | 'frontend' | 'backend'>('all');
+  const [hoveredTech, setHoveredTech] = useState<string | null>(null);
   const [inView, setInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -85,10 +87,11 @@ export default function TechStackSection() {
                 type="button"
                 onClick={() => setActiveTab(tab.id as 'all' | 'frontend' | 'backend')}
                 aria-pressed={isActive}
-                className={`min-h-11 rounded-full border px-6 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D0082B] ${isActive
-                  ? 'border-[#D0082B] bg-[#D0082B] text-white'
-                  : 'border-white/20 bg-[#142E46] text-white/85 hover:border-[#D0082B] hover:text-white'
-                  }`}
+                className={`min-h-11 rounded-full border px-6 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D0082B] ${
+                  isActive
+                    ? 'border-[#D0082B] bg-[#D0082B] text-white'
+                    : 'border-white/20 bg-[#142E46] text-white/85 hover:border-[#D0082B] hover:text-white'
+                }`}
               >
                 {tab.label}
               </button>
@@ -141,24 +144,43 @@ export default function TechStackSection() {
 
           {/* Right Tech Grid Section */}
           <div className="grid grid-cols-2 gap-3.5 rounded-2xl border border-white/15 bg-[#142E46]/60 p-4 sm:grid-cols-3 sm:gap-4 sm:p-6 md:grid-cols-4 lg:col-span-7">
-            {filteredTech.map((tech, index) => (
-              <div
-                key={tech.name}
-                style={{
-                  opacity: inView ? 1 : 0,
-                  transform: inView ? 'translate3d(0, 0, 0)' : 'translate3d(0, 34px, 0)',
-                  transition: `opacity 0.55s ease-out ${0.12 + index * 0.04}s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${0.12 + index * 0.04}s`,
-                }}
-                className="group flex min-h-[118px] flex-col items-center justify-center rounded-xl border border-white/15 bg-[#0B1E3A] p-4 text-center hover:-translate-y-1 hover:border-[#D0082B] hover:bg-[#142E46]"
-              >
-                <div className="mb-3 flex h-12 w-12 items-center justify-center text-white transition-all duration-200 group-hover:scale-110 group-hover:text-[#D0082B]">
-                  {tech.icon}
+            {filteredTech.map((tech, index) => {
+              const isHovered = hoveredTech === tech.name;
+              return (
+                <div
+                  key={tech.name}
+                  onMouseEnter={() => setHoveredTech(tech.name)}
+                  onMouseLeave={() => setHoveredTech(null)}
+                  style={{
+                    opacity: inView ? 1 : 0,
+                    transform: inView
+                      ? isHovered
+                        ? 'translate3d(0, -4px, 0)'
+                        : 'translate3d(0, 0, 0)'
+                      : 'translate3d(0, 34px, 0)',
+                    borderColor: isHovered ? tech.brandColor : undefined,
+                    boxShadow: isHovered
+                      ? `0 10px 26px ${tech.brandColor}28`
+                      : undefined,
+                    transition: `opacity 0.55s ease-out ${0.12 + index * 0.04}s, transform 0.25s ease-out, border-color 0.25s ease-out, box-shadow 0.25s ease-out`,
+                  }}
+                  className="group flex min-h-[118px] cursor-pointer flex-col items-center justify-center rounded-xl border border-white/15 bg-[#0B1E3A] p-4 text-center hover:bg-[#142E46]"
+                >
+                  <div
+                    className="mb-3 flex h-12 w-12 items-center justify-center transition-all duration-200 group-hover:scale-110"
+                    style={{ color: isHovered ? tech.brandColor : '#FFFFFF' }}
+                  >
+                    {tech.icon}
+                  </div>
+                  <span
+                    className="text-sm font-semibold transition-colors duration-200"
+                    style={{ color: isHovered ? tech.brandColor : 'rgba(255,255,255,0.9)' }}
+                  >
+                    {tech.name}
+                  </span>
                 </div>
-                <span className="text-sm font-semibold text-white/90 transition-colors duration-200 group-hover:text-white">
-                  {tech.name}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
