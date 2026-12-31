@@ -205,6 +205,10 @@ export default function Navbar() {
             className="h-12 w-auto object-contain sm:h-14"
             src="/logo-white-transparent.png"
             alt="SDV Edutech Logo"
+            style={{
+              filter:
+                "brightness(0) saturate(100%) invert(13%) sepia(95%) saturate(6000%) hue-rotate(344deg) brightness(82%) contrast(105%)",
+            }}
           />
         </a>
 

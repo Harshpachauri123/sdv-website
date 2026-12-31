@@ -97,27 +97,53 @@ export default function PackageHero({
               role="img"
               aria-label={`Illustration representing ${category.toLowerCase()} package technology`}
             >
-              <div className="absolute inset-0 animate-[spin_30s_linear_infinite] rounded-full border border-[#0B1E3A]/15" />
-              <div className="absolute inset-8 animate-[spin_20s_linear_infinite_reverse] rounded-full border border-dashed border-[#D0082B]/40" />
-              <div className="absolute inset-16 rounded-full border border-[#0B1E3A]/10" />
+              {/* Outer Orbit Ring — 2 badges, 36s clockwise */}
+              <div className="absolute inset-0 animate-[spin_36s_linear_infinite] rounded-full border border-[#0B1E3A]/15">
+                {orbitLabels.slice(0, 2).map((label, idx) => (
+                  <div
+                    key={`${label}-outer-${idx}`}
+                    className={`absolute ${idx === 0 ? "-top-6 left-1/2 -translate-x-1/2" : "-bottom-6 left-1/2 -translate-x-1/2"}`}
+                  >
+                    <span className="flex h-12 w-12 animate-[spin_36s_linear_infinite_reverse] items-center justify-center rounded-full border border-[#0B1E3A]/15 bg-white text-[10px] font-bold text-[#0B1E3A] shadow-md transition-colors hover:border-[#D0082B] hover:text-[#D0082B] sm:h-14 sm:w-14 sm:text-[11px]">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Middle Orbit Ring — 2 badges, 22s counter-clockwise */}
+              <div className="absolute inset-8 animate-[spin_22s_linear_infinite_reverse] rounded-full border border-dashed border-[#D0082B]/45">
+                {orbitLabels.slice(2, 4).map((label, idx) => (
+                  <div
+                    key={`${label}-mid-${idx}`}
+                    className={`absolute ${idx === 0 ? "top-1/2 -right-6 -translate-y-1/2" : "top-1/2 -left-6 -translate-y-1/2"}`}
+                  >
+                    <span className="flex h-11 w-11 animate-[spin_22s_linear_infinite] items-center justify-center rounded-full border border-[#D0082B]/30 bg-white text-[10px] font-bold text-[#D0082B] shadow-md transition-colors hover:bg-[#FFF1F3] sm:h-12 sm:w-12 sm:text-[10px]">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Inner Orbit Ring — 2 badges, 16s clockwise */}
+              <div className="absolute inset-16 animate-[spin_16s_linear_infinite] rounded-full border border-[#0B1E3A]/12">
+                {orbitLabels.slice(4, 6).map((label, idx) => (
+                  <div
+                    key={`${label}-inner-${idx}`}
+                    className={`absolute ${idx === 0 ? "top-3 right-3" : "bottom-3 left-3"}`}
+                  >
+                    <span className="flex h-10 w-10 animate-[spin_16s_linear_infinite_reverse] items-center justify-center rounded-full border border-[#0B1E3A]/15 bg-white text-[9px] font-bold text-[#0B1E3A] shadow-md transition-colors hover:border-[#D0082B] hover:text-[#D0082B] sm:h-11 sm:w-11 sm:text-[10px]">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
               <div className="relative z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full border-2 border-[#D0082B] bg-[#0B1E3A] p-3 text-center shadow-[0_14px_34px_rgba(11,30,58,0.28)]">
                 <span className="text-lg font-black text-white">SDV</span>
                 <span className="text-[9px] font-bold tracking-wider text-[#ff4d6d]">
                   EDUTECH
                 </span>
-              </div>
-
-              <div className="absolute inset-0 animate-[spin_28s_linear_infinite]">
-                {orbitLabels.map((label, index) => (
-                  <div
-                    key={`${label}-${index}`}
-                    className={`absolute ${orbitPositions[index]}`}
-                  >
-                    <span className="flex h-12 w-12 animate-[spin_28s_linear_infinite_reverse] items-center justify-center rounded-full border border-[#0B1E3A]/12 bg-white text-[10px] font-bold text-[#0B1E3A] shadow-md transition-colors hover:border-[#D0082B] hover:text-[#D0082B] sm:h-14 sm:w-14 sm:text-[11px]">
-                      {label}
-                    </span>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
