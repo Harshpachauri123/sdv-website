@@ -5933,3 +5933,84 @@ html.theme-dark .gallery-page .hover\:bg-indigo-50\/60:hover {
     cursor: none !important;
   }
 }
+
+/* Animated brand-color gradient background for Navbar */
+@keyframes nav-brand-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.navbar-brand-animated {
+  background: linear-gradient(
+    115deg,
+    rgba(11, 30, 58, 0.88) 0%,
+    rgba(20, 46, 70, 0.88) 40%,
+    rgba(208, 8, 43, 0.42) 70%,
+    rgba(11, 30, 58, 0.9) 100%
+  );
+  background-size: 260% 260%;
+  animation: nav-brand-shift 9s ease-in-out infinite;
+}
+
+/* Smooth page-to-page route transition */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Thin theme-matched global scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d0082b #0b1e3a;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1e3a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d0082b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* About page Our Team continuous horizontal marquee */
+@keyframes team-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.team-track-marquee {
+  animation: team-marquee 26s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.team-track-marquee:hover {
+  animation-play-state: paused;
+}

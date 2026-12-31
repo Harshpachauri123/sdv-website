@@ -1,120 +1,869 @@
-import React from 'react';
+"use client";
 
-interface AboutPageProps {
-  imageSrc?: string;
-}
+import Link from "next/link";
+import { useState } from "react";
+import {
+  BsArrowRightShort,
+  BsAwardFill,
+  BsCheckCircleFill,
+  BsCompassFill,
+  BsDisplayFill,
+  BsHeartFill,
+  BsLightbulbFill,
+  BsRocketTakeoffFill,
+  BsShieldFillCheck,
+} from "react-icons/bs";
+
+// const stats = [
+//   { label: "Projects Delivered", value: "100+" },
+//   { label: "Team Members", value: "150+" },
+//   { label: "Industries Served", value: "12+" },
+//   { label: "Active Clients", value: "50+" },
+//   { label: "Years in Business", value: "4+" },
+//   { label: "Support Care", value: "24/7" },
+// ];
 
 const values = [
-  { icon: '✦', title: 'Innovation', description: 'Smart & future-ready solutions.' },
-  { icon: '✓', title: 'Quality', description: 'Reliable and durable systems.' },
-  { icon: '♧', title: 'Customer Focus', description: 'Your vision, our priority.' },
-  { icon: '↗', title: 'Growth', description: 'Building a smarter digital future.' },
+  { icon: BsShieldFillCheck, title: "Integrity", description: "Integrity in every commitment." },
+  { icon: BsAwardFill, title: "Quality", description: "Quality in every detail." },
+  { icon: BsHeartFill, title: "Client Focus", description: "Client focus in every decision." },
+  { icon: BsLightbulbFill, title: "Innovation", description: "Innovation in the way we work." },
 ];
 
-const stats = [
-  { number: '150+', label: 'Employees' },
-  { number: '100+', label: 'Projects' },
-  { number: '50+', label: 'Clients' },
-  { number: '4+', label: 'Years experience' },
+const whatWeDo = [
+  {
+    title: "Custom Software & Web Development",
+    description:
+      "Reliable websites, portals, and business software designed around how your team actually works — clean, fast, and built to scale.",
+    image: "/work/work-flow1.jpg",
+    href: "/services",
+  },
+  {
+    title: "GIS Mapping & Survey Management",
+    description:
+      "Accurate field data collection, validation, and spatial maps that turn location data into clear planning decisions.",
+    image: "/work/work-flow4.jpg",
+    href: "/services",
+  },
+  {
+    title: "Digital Marketing & IT Support",
+    description:
+      "Practical SEO, UI/UX design, and dedicated technical teams that keep your brand growing smoothly online.",
+    image: "/work/work-flow6.jpg",
+    href: "/services",
+  },
 ];
 
-export default function AboutPage({ imageSrc = '/about.png' }: AboutPageProps) {
+const whyChooseUs = [
+  "Solutions tailored to your needs",
+  "Skilled and dedicated professionals",
+  "Clear communication and timely delivery",
+  "Transparent pricing",
+  "Support after delivery",
+];
+
+const team = [
+  {
+    name: "Founder & CEO",
+    role: "Leadership",
+    bio: "Leads the company's vision and makes sure every client gets real value.",
+    image: "/testimonial-image/test1.jfif",
+  },
+  {
+    name: "Operations Manager",
+    role: "Operations",
+    bio: "Keeps projects organised, on schedule and up to our quality standards.",
+    image: "/testimonial-image/test2.jfif",
+  },
+  {
+    name: "Technical Lead",
+    role: "Engineering",
+    bio: "Turns client requirements into reliable, practical solutions.",
+    image: "/testimonial-image/test3.jfif",
+  },
+  {
+    name: "Client Relations Manager",
+    role: "Client Success",
+    bio: "Your point of contact for questions, updates and support.",
+    image: "/testimonial-image/test4.jfif",
+  },
+  {
+    name: "Operations Manager",
+    role: "Operations",
+    bio: "Plans every project carefully and makes sure delivery stays smooth, timely and reliable.",
+    image: "/testimonial-image/test2.jfif",
+  },
+  {
+    name: "Technical Lead",
+    role: "Engineering",
+    bio: "Builds and tests our smart solutions so they are easy to use and dependable.",
+    image: "/testimonial-image/test3.jfif",
+  },
+  {
+    name: "Client Relations Manager",
+    role: "Client Success",
+    bio: "Understands client needs and provides guidance and support from first call to after delivery.",
+    image: "/testimonial-image/test4.jfif",
+  },
+];
+
+const showcaseSlides = [
+  { src: "/sbm.png", alt: "Sanitation & Public Services" },
+  { src: "/gispro.png", alt: "GIS Mapping Platform" },
+  { src: "/companypro.png", alt: "SDV Edutech Solutions" },
+  { src: "/softwarepro.png", alt: "Custom Software" },
+  { src: "/consultingservice.png", alt: "IT Consulting" },
+];
+
+const heroCards = [
+  {
+    eyebrow: "Our Mission",
+    titleBefore: "Practical",
+    highlight: "Solutions",
+    titleAfter: "That Work",
+    desc: "We provide high-quality services that help clients work smarter and grow with confidence.",
+    badgeValue: "4+",
+    badgeLabel: "Years",
+    image: "/work/work-flow7.jpg",
+    cta: "Our Services",
+    href: "/services",
+    accentBg: "bg-[#142E46]",
+  },
+  {
+    eyebrow: "GIS & Data",
+    titleBefore: "Smart",
+    highlight: "Mapping",
+    titleAfter: "& Surveys",
+    desc: "Accurate field data collection, validation, and spatial dashboards for better planning.",
+    badgeValue: "50+",
+    badgeLabel: "Clients",
+    image: "/work/work-flow2.jpg",
+    cta: "Explore GIS",
+    href: "/services",
+    accentBg: "bg-[#0B1E3A]",
+  },
+  {
+    eyebrow: "About SDV Edutech",
+    titleBefore: "Let's",
+    highlight: "Build",
+    titleAfter: "Your Future",
+    desc: "Your goals. Our expertise. Real results. Reliable software, web, and GIS solutions built for growth.",
+    badgeValue: "100+",
+    badgeLabel: "Projects",
+    image: "/work/work-flow3.jpg",
+    cta: "Contact Us",
+    href: "/contact",
+    accentBg: "bg-white",
+  },
+  {
+    eyebrow: "Engineering",
+    titleBefore: "Custom",
+    highlight: "Software",
+    titleAfter: "Systems",
+    desc: "Fast, scalable websites, portals, and business tools tailored around your daily workflow.",
+    badgeValue: "150+",
+    badgeLabel: "Team",
+    image: "/work/work-flow4.jpg",
+    cta: "View Work",
+    href: "/gallery",
+    accentBg: "bg-[#0B1E3A]",
+  },
+  {
+    eyebrow: "Public Impact",
+    titleBefore: "Cleaner",
+    highlight: "Smarter",
+    titleAfter: "Communities",
+    desc: "Supporting sanitation programmes, digital records, and local governance across India.",
+    badgeValue: "24/7",
+    badgeLabel: "Support",
+    image: "/work/work-flow5.jpg",
+    cta: "Get In Touch",
+    href: "/contact",
+    accentBg: "bg-[#D0082B]",
+  },
+];
+
+export default function AboutPage() {
+  const [activeHero, setActiveHero] = useState(2);
+  const [activeHighlight, setActiveHighlight] = useState(2);
+
+  const prevHighlight = () =>
+    setActiveHighlight((c) => (c - 1 + showcaseSlides.length) % showcaseSlides.length);
+  const nextHighlight = () =>
+    setActiveHighlight((c) => (c + 1) % showcaseSlides.length);
+
   return (
-    <div className="about-scene">
-      {/* Background */}
-      <div
-        className="about-background"
-        style={{ backgroundImage: `linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,.08)), url("${imageSrc}")` }}
-        aria-hidden="true"
-      />
+    <main className="w-full overflow-x-hidden bg-white font-sans text-[#0B1E3A]">
+      {/* 1. HERO — Interactive 5-Card Fanned Deck (Click Any Card to Show) */}
+      <section className="relative w-full overflow-hidden bg-[#0B1E3A]/[0.04] pb-20 pt-28 sm:pb-24 sm:pt-36">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          {/* Top Centered Hero Heading (SDV Edutech Content) */}
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0B1E3A] sm:text-5xl">
+              Your goals, <span className="text-[#D0082B]">our expertise</span>
+              <br />
+              Built for real results
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#142E46] sm:text-base">
+              SDV Edutech Private Limited partners with businesses, schools, and
+              local bodies across India to deliver custom software, GIS
+              platforms, responsive websites, and dependable digital services.
+            </p>
+            <div className="mt-6">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#D0082B] px-7 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#0B1E3A]"
+              >
+                Work With Our Team
+                <BsArrowRightShort className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Interactive Fanned Deck */}
+          <div className="relative mx-auto flex h-[430px] max-w-5xl items-center justify-center sm:h-[390px]">
+            {heroCards.map((card, idx) => {
+              const offset = idx - activeHero;
+              const absOffset = Math.abs(offset);
+              const isActive = offset === 0;
+
+              const translateX = offset * 135;
+              const rotate = offset * 6;
+              const scale = isActive ? 1 : absOffset === 1 ? 0.84 : 0.72;
+              const zIndex = 30 - absOffset * 10;
+
+              return (
+                <div
+                  key={card.eyebrow}
+                  onClick={() => !isActive && setActiveHero(idx)}
+                  role={isActive ? undefined : "button"}
+                  tabIndex={isActive ? undefined : 0}
+                  onKeyDown={(e) => {
+                    if (!isActive && (e.key === "Enter" || e.key === " ")) {
+                      e.preventDefault();
+                      setActiveHero(idx);
+                    }
+                  }}
+                  aria-label={isActive ? undefined : `Show ${card.eyebrow}`}
+                  style={{
+                    transform: `translateX(${translateX}px) rotate(${rotate}deg) scale(${scale})`,
+                    zIndex,
+                  }}
+                  className={`absolute flex min-h-[360px] w-[90%] max-w-[600px] items-center overflow-hidden rounded-2xl border bg-white p-6 shadow-[0_24px_60px_rgba(11,30,58,0.16)] transition-all duration-500 ease-out sm:min-h-[360px] sm:p-8 ${isActive
+                    ? "border-[#142E46]/15 opacity-100"
+                    : "cursor-pointer border-[#142E46]/10 opacity-80 hover:opacity-95"
+                    }`}
+                >
+                  <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+                    {/* Left Content */}
+                    <div className="sm:col-span-6">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D0082B]">
+                        {card.eyebrow}
+                      </p>
+                      <h1 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight text-[#0B1E3A] sm:text-[1.75rem]">
+                        {card.titleBefore}{" "}
+                        <span className="text-[#D0082B]">{card.highlight}</span>{" "}
+                        {card.titleAfter}
+                      </h1>
+                      <p className="mt-3 text-xs leading-relaxed text-[#142E46] sm:text-[13px]">
+                        {card.desc}
+                      </p>
+                      <div className="mt-5">
+                        <Link
+                          href={card.href}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 rounded-full bg-[#D0082B] px-5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0B1E3A]"
+                        >
+                          {card.cta}
+                          <BsArrowRightShort className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* Right Taller Image */}
+                    <div className="relative hidden justify-center sm:col-span-6 sm:flex">
+                      <div
+                        className="pointer-events-none absolute -right-4 -top-4 h-28 w-28 rounded-full bg-[#0B1E3A]/10"
+                        aria-hidden="true"
+                      />
+                      <div
+                        className="pointer-events-none absolute -bottom-4 -left-4 h-20 w-20 rounded-full bg-[#D0082B]/15"
+                        aria-hidden="true"
+                      />
+                      <div className="relative w-full overflow-hidden rounded-xl border-2 border-white bg-[#142E46] shadow-md">
+                        <img
+                          src={card.image}
+                          alt={card.eyebrow}
+                          className="h-60 w-full origin-top scale-[1.14] object-cover object-top sm:h-64"
+                        />
+                        <div className="absolute left-2 top-2 rounded-lg bg-[#D0082B] px-2.5 py-1 text-white shadow">
+                          <p className="text-xs font-extrabold leading-none">
+                            {card.badgeValue}
+                          </p>
+                          <p className="text-[9px] font-semibold uppercase tracking-wider text-white/90">
+                            {card.badgeLabel}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Clickable Dots Indicator */}
+          <div className="mt-6 flex items-center justify-center gap-2">
+            {heroCards.map((card, idx) => (
+              <button
+                key={card.eyebrow}
+                type="button"
+                onClick={() => setActiveHero(idx)}
+                aria-label={`Select ${card.eyebrow}`}
+                className={`h-2 rounded-full transition-all duration-300 ${idx === activeHero
+                  ? "w-7 bg-[#D0082B]"
+                  : "w-2 bg-[#142E46]/25 hover:bg-[#142E46]/50"
+                  }`}
+              />
+            ))}
+          </div>
+
+          {/* 6-Column Stats Strip (Reference Image 2 Style — Light Theme)
+          <div className="mx-auto mt-12 grid max-w-6xl grid-cols-2 divide-y divide-[#142E46]/15 rounded-2xl border border-[#142E46]/15 bg-white px-4 py-6 shadow-sm sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-y-0">
+            {stats.map((stat) => (
+              <div key={stat.label} className="px-3 py-3 text-center lg:py-1">
+                <p className="text-2xl font-extrabold tracking-tight text-[#0B1E3A] sm:text-3xl">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-[11px] font-medium text-[#142E46]">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div> */}
+        </div>
+      </section>
+
+      {/* 2. OUR STORY — Exact Reference Design (Left Circle + Vertical Bar + Navy Block + Right Content) */}
+      <section className="relative w-full overflow-hidden bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left Circular Image + Geometric Accents */}
+            <div className="flex justify-center lg:col-span-5">
+              <div className="relative flex items-center">
+                {/* Main Circular Illustration */}
+                <div className="relative h-72 w-72 overflow-hidden rounded-full border border-[#142E46]/10 bg-white shadow-[0_20px_50px_rgba(11,30,58,0.12)] sm:h-[360px] sm:w-[360px]">
+                  <img
+                    src="/our-story-illustration.jpg"
+                    alt="SDV Edutech Pvt. Ltd."
+                    className="h-full w-full object-contain p-2"
+                  />
+                </div>
 
 
-      {/* Main Content */}
-      <main className="about-content">
-        {/* About Company Header Section */}
-        <section className="about-copy" aria-labelledby="about-heading">
-          <p className="about-eyebrow">ABOUT THE COMPANY</p>
-          <h1 id="about-heading" className="about-company-name">
-            SDV EDUTECH PVT. LTD.
-          </h1>
-          <p className="about-description">
-            Since 2021, 4+ years of excellence — Sdv Edutech empowers organizations with technology, geospatial intelligence, and data-driven solutions for sustainable growth.
-          </p>
-          <p className="about-description">
-            A leading innovator in educational technology, producing Digital Communication Tools like Smart Interactive Podiums, Interactive Touch Tables, and various kinds of Digital Kiosks. We are devoted to designing and creating solutions that exceed market expectations.
-          </p>
-          <p className="about-description about-description-secondary">
-            Committed to revolutionizing learning with Smart Educational Tools, digital ergonomic systems are an essential communication commodity for the digital age we&apos;re in.
-          </p>
-        </section>
-
-        {/* Values Cards Section */}
-        <section className="about-values" aria-label="Our values">
-          {values.map((value) => (
-            <article className="about-value-card" key={value.title}>
-              <span className="about-value-icon" aria-hidden="true">{value.icon}</span>
-              <span className="about-value-copy">
-                <strong>{value.title}</strong>
-                <span>{value.description}</span>
-              </span>
-            </article>
-          ))}
-        </section>
-
-        {/* NEW SECTION: Our Story & Stats (Image design matching) */}
-        <section className="relative my-16 py-12 px-6 md:px-12 bg-gradient-to-br from-slate-50 via-indigo-50/20 to-slate-100 rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
-          {/* Subtle Grid Background Effect */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] opacity-50 pointer-events-none" />
-
-          <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center z-10">
-
-            {/* Left Story Text */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left space-y-4">
-              <span className="text-xs font-semibold tracking-widest text-indigo-600 uppercase">
-                OUR STORY
-              </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Built on Trust, Driven by <br className="hidden md:block" /> Innovation
-              </h2>
-              <p className="text-slate-600 text-sm md:text-base leading-relaxed max-w-xl">
-                Sdv Edutech Private Limited helps enterprises leverage technology for transformation. We&apos;ve become a trusted partner across government and corporate sectors nationwide.
-              </p>
-              <p className="text-slate-600 text-sm md:text-base leading-relaxed max-w-xl">
-                Our expertise spans survey management, GIS solutions, custom software, training programs, and analytics — combining industry workflows with modern frameworks.
-              </p>
+              </div>
             </div>
 
-            {/* Right Stats Grid (4 Boxes) */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-4 w-full">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-center transition-all hover:shadow-md"
+            {/* Right Content */}
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#D0082B]">
+                <span className="h-[2px] w-6 bg-[#D0082B]" aria-hidden="true" />
+                About the Company
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#0B1E3A] sm:text-4xl">
+                SDV Edutech <span className="text-[#D0082B]">Pvt. Ltd.</span>
+              </h2>
+
+              <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
+                <p>
+                  Since 2021, SDV Edutech has been empowering organizations with
+                  technology, geospatial intelligence and data-driven solutions
+                  for sustainable growth. With 5+ years of experience, we help
+                  our clients turn ideas and information into practical tools
+                  that improve the way they learn, communicate and work.
+                </p>
+                <p>
+                  We are an innovator in educational technology, producing
+                  digital communication tools such as Smart Interactive Podiums,
+                  Interactive Touch Tables and a range of Digital Kiosks. Every
+                  solution is designed with usability and reliability in mind,
+                  to meet and exceed market expectations.
+                </p>
+                <p>
+                  We are committed to transforming learning with Smart
+                  Educational Tools. We also see digital ergonomic systems as an
+                  essential part of communication in today&apos;s digital age.
+                </p>
+              </div>
+
+              <div className="mt-8">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#D0082B] px-7 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#0B1E3A]"
                 >
-                  <span className="text-3xl md:text-4xl font-extrabold text-indigo-600 tracking-tight">
-                    {stat.number}
+                  Explore Our Solutions
+                  <BsArrowRightShort className="h-5 w-5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. MISSION & VISION — Reference Image 3 (Zig-Zag Editorial + Curved Red SVG Line) */}
+      <section className="relative w-full overflow-hidden bg-white py-16 sm:py-24">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          {/* Decorative Curved Connecting SVG Line (Desktop) */}
+          <svg
+            viewBox="0 0 1000 420"
+            className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-[420px] w-full -translate-y-1/2 lg:block"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M 760 80 C 620 60, 520 180, 580 230 C 640 280, 480 220, 360 280 C 260 330, 250 380, 240 400"
+              stroke="#D0082B"
+              strokeWidth="2.5"
+              strokeOpacity="0.45"
+              strokeLinecap="round"
+            />
+            <circle cx="760" cy="80" r="6" fill="#D0082B" />
+            <circle cx="240" cy="400" r="6" fill="#D0082B" />
+          </svg>
+
+          {/* Row 1: Mission Copy Left + Photo Right */}
+          <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D0082B]">
+                Mission &amp; Vision
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0B1E3A] sm:text-4xl">
+                We&apos;re designing a smarter way to grow
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
+                <strong className="text-[#0B1E3A]">Mission:</strong> To empower
+                schools, institutions and organizations with practical,
+                high-quality technology that helps them teach, communicate and
+                work smarter.
+              </p>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
+                We start by understanding each client&apos;s needs, then deliver
+                solutions that are easy to use and built to last. From smart
+                podiums and touch tables to digital kiosks and data-driven
+                services, our goal is to turn technology into real, everyday
+                results.
+              </p>
+              <ul className="mt-5 space-y-2.5">
+                {[
+                  { title: "Practical innovation:", text: "Solutions that solve real problems." },
+                  { title: "Quality delivery:", text: "Reliable products and careful execution." },
+                  { title: "Client growth:", text: "Support that helps you get more from your investment." },
+                ].map((item) => (
+                  <li key={item.title} className="flex items-start gap-2.5 text-sm text-[#142E46]">
+                    <BsCheckCircleFill className="mt-0.5 h-4 w-4 shrink-0 text-[#D0082B]" aria-hidden="true" />
+                    <span>
+                      <strong className="text-[#0B1E3A]">{item.title}</strong> {item.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex justify-end lg:col-span-6">
+              <div className="relative w-full max-w-sm rounded-xl bg-[#D0082B]/10 p-3">
+                <img
+                  src="/work/mission.png"
+                  alt="Our Mission"
+                  className="h-64 w-full rounded-lg object-cover shadow-md"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Row 2: Photo Left + Vision Copy Right */}
+          <div className="relative z-10 mt-16 grid grid-cols-1 items-center gap-10 lg:mt-24 lg:grid-cols-12">
+            <div className="order-2 flex justify-start lg:order-1 lg:col-span-6">
+              <div className="relative w-full max-w-sm rounded-xl bg-[#0B1E3A]/10 p-3">
+                <img
+                  src="/work/vision.png"
+                  alt="Our Vision"
+                  className="h-64 w-full rounded-lg object-cover shadow-md"
+                />
+              </div>
+            </div>
+            <div className="order-1 lg:order-2 lg:col-span-6 lg:pl-8">
+              <h3 className="text-2xl font-extrabold leading-tight text-[#0B1E3A] sm:text-4xl">
+                Making it easy to say{" "}
+                <span className="text-[#D0082B]">&ldquo;yes&rdquo;</span>
+              </h3>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
+                <strong className="text-[#0B1E3A]">Vision:</strong> To be a
+                trusted technology partner, known for excellence, integrity and
+                innovation in digital learning and communication.
+              </p>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
+                We see a future where every classroom and workplace has access
+                to tools that make information clear, interactive and engaging.
+                We want clients to choose us with confidence and stay with us
+                because we keep our promises. Every project is backed by clear
+                communication, honest timelines and long-term care.
+              </p>
+              <ul className="mt-5 space-y-2.5">
+                {[
+                  { title: "Trust:", text: "Honest advice and transparent commitments." },
+                  { title: "Excellence:", text: "Continuous improvement in all we do." },
+                  { title: "Lasting partnerships:", text: "Support that continues after delivery." },
+                ].map((item) => (
+                  <li key={item.title} className="flex items-start gap-2.5 text-sm text-[#142E46]">
+                    <BsCheckCircleFill className="mt-0.5 h-4 w-4 shrink-0 text-[#D0082B]" aria-hidden="true" />
+                    <span>
+                      <strong className="text-[#0B1E3A]">{item.title}</strong> {item.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Compact Values Row */}
+          <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+            {values.map((val) => {
+              const Icon = val.icon;
+              return (
+                <div
+                  key={val.title}
+                  className="rounded-2xl border border-[#142E46]/15 bg-white p-5 transition-colors hover:border-[#D0082B]"
+                >
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#D0082B]/10 text-[#D0082B]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="text-xs md:text-sm font-medium text-slate-500 mt-2">
-                    {stat.label}
-                  </span>
+                  <h4 className="mt-3 text-base font-bold text-[#0B1E3A]">
+                    {val.title}
+                  </h4>
+                  <p className="mt-1 text-xs leading-relaxed text-[#142E46]">
+                    {val.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3.5 OUR JOURNEY & THE ROAD AHEAD — Exact Reference Dark Section */}
+      <section className="w-full bg-[#0B1E3A] py-20 text-white sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          {/* Centered Heading */}
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Our Journey and the{" "}
+              <span className="text-[#D0082B]">Road Ahead</span>
+            </h2>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
+            {/* Left Side: Tall Founder Card */}
+            <div className="lg:col-span-5">
+              <div className="group relative h-[460px] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#142E46] shadow-2xl sm:h-[520px]">
+                <img
+                  src="/testimonial-image/test1.jfif"
+                  alt="Founder & CEO, SDV Edutech Pvt. Ltd."
+                  className="h-full w-full object-cover object-top grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                />
+                {/* Bottom Readability Gradient */}
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1E3A] via-[#0B1E3A]/55 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                  <h3 className="text-xl font-extrabold text-white">
+                    Founder &amp; CEO
+                  </h3>
+                  <p className="mt-0.5 text-xs font-semibold tracking-wide text-[#D0082B]">
+                    SDV Edutech Pvt. Ltd.
+                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-white/90 sm:text-sm">
+                    &ldquo;We started SDV Edutech to make useful technology a
+                    part of everyday learning and work. Our aim is simple: build
+                    solutions that people find easy to use and can rely
+                    on.&rdquo;
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Side: 3 Journey Blocks */}
+            <div className="flex flex-col justify-center space-y-6 lg:col-span-7">
+              {[
+                {
+                  icon: BsCompassFill,
+                  title: "Where it all began",
+                  desc: "Since 2021, SDV Edutech has been helping organizations with technology, geospatial intelligence and data-driven solutions that support sustainable growth.",
+                },
+                {
+                  icon: BsDisplayFill,
+                  title: "Making smart learning accessible",
+                  desc: "Through Smart Interactive Podiums, Interactive Touch Tables and Digital Kiosks, we help institutions make teaching and communication more engaging and effective.",
+                },
+                {
+                  icon: BsRocketTakeoffFill,
+                  title: "Where we're going",
+                  desc: "We aim to be a trusted technology partner for digital learning and communication, known for quality, innovation and long-term support.",
+                },
+              ].map((block) => {
+                const Icon = block.icon;
+                return (
+                  <div
+                    key={block.title}
+                    className="group rounded-2xl border border-white/10 bg-[#142E46]/45 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D0082B] hover:bg-[#D0082B] hover:shadow-[0_16px_34px_rgba(208,8,43,0.35)]"
+                  >
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-[#0B1E3A] text-white transition-colors duration-300 group-hover:border-white/40 group-hover:bg-white/15 group-hover:text-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 text-lg font-bold text-white sm:text-xl">
+                      {block.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/80 transition-colors duration-300 group-hover:text-white">
+                      {block.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. MEET OUR TEAM — Exact Reference Tall Pill Cutouts in Single Row */}
+      <section className="w-full overflow-hidden bg-[#0B1E3A] py-10 text-white sm:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-extrabold text-white sm:text-4xl">
+              Our <span className="text-[#D0082B]">Team</span>
+            </h2>
+            <p className="mt-2 text-sm text-white/75 sm:text-base">
+              The people behind your success — strategy, technical skill and
+              customer care.
+            </p>
+          </div>
+
+          {/* Continuously Scrolling Row of Tall Pill Portrait Cutouts */}
+          <div className="mt-14 overflow-hidden pb-8 pt-6">
+            <div className="team-track-marquee flex w-max items-center gap-5 sm:gap-7">
+              {[...team, ...team].map((member, index) => (
+                <article
+                  key={`${member.name}-${index}`}
+                  className={`group relative h-[300px] w-[150px] shrink-0 overflow-hidden rounded-full border-2 border-white/15 bg-[#142E46] shadow-2xl transition-all duration-300 hover:z-10 hover:scale-105 hover:border-[#D0082B] sm:h-[340px] sm:w-[175px] ${index % 2 === 0 ? "-translate-y-4" : "translate-y-4"
+                    }`}
+                >
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                  />
+                  {/* Hover Name & Role Overlay */}
+                  <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B1E3A]/95 via-[#0B1E3A]/40 to-transparent p-4 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#D0082B]">
+                      {member.role}
+                    </p>
+                    <h3 className="mt-0.5 text-sm font-bold leading-tight text-white">
+                      {member.name}
+                    </h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+      {/* 4. WHAT WE DO — Reference Image 5 (Alternating Diamond/Tilted Photos + Copy) */}
+      <section className="w-full border-y border-[#142E46]/10 bg-[#0B1E3A]/[0.02] py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl space-y-20 px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D0082B]">
+              What We Do
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold text-[#0B1E3A] sm:text-4xl">
+              Services built for{" "}
+              <span className="text-[#D0082B]">real impact.</span>
+            </h2>
+          </div>
+
+          {whatWeDo.map((item, idx) => {
+            const isReversed = idx % 2 === 1;
+            return (
+              <div
+                key={item.title}
+                className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
+              >
+                <div className={`${isReversed ? "lg:order-2 lg:col-span-6 lg:pl-8" : "lg:col-span-6"}`}>
+                  <h3 className="text-2xl font-extrabold leading-snug text-[#0B1E3A] sm:text-3xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#142E46] sm:text-base">
+                    {item.description}
+                  </p>
+                  <Link
+                    href={item.href}
+                    className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#D0082B] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#0B1E3A]"
+                  >
+                    Read More
+                    <BsArrowRightShort className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <div className={`flex justify-center ${isReversed ? "lg:order-1 lg:col-span-6" : "lg:col-span-6"}`}>
+                  <div className="relative h-56 w-56 rotate-3 overflow-hidden rounded-3xl border-4 border-white bg-[#142E46] shadow-xl ring-8 ring-[#D0082B]/10 transition-transform duration-300 hover:rotate-0 sm:h-64 sm:w-64">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+
+          {/* Why Choose Us Checklist */}
+          <div className="rounded-3xl bg-[#0B1E3A] p-8 text-white shadow-xl sm:p-10">
+            <h3 className="text-center text-2xl font-extrabold sm:text-3xl">
+              Why Choose <span className="text-[#D0082B]">SDV Edutech?</span>
+            </h3>
+            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {whyChooseUs.map((point) => (
+                <div
+                  key={point}
+                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#142E46]/70 px-4 py-3 text-sm font-medium text-white"
+                >
+                  <BsCheckCircleFill className="h-4 w-4 shrink-0 text-[#D0082B]" aria-hidden="true" />
+                  <span>{point}</span>
                 </div>
               ))}
             </div>
-
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      {/* Wave & Footer */}
-      <div className="about-footer-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
-          <path d="M0 56C180 115 300 122 492 79C701 32 793 43 974 84C1158 126 1293 105 1440 65V130H0Z" />
-        </svg>
-      </div>
-      <footer className="about-footer">
-        <span>© Agra, Uttar Pradesh, India</span>
-        <span>© 2026 SDV EDUTECH Pvt Ltd</span>
-      </footer>
-    </div>
+
+
+      {/* 6. OUR WORK & HIGHLIGHTS — Exact Reference Center-Focus Blurred Carousel */}
+      <section className="w-full overflow-hidden bg-[#0B1E3A] py-20 text-white sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
+            Our Work &amp; <span className="text-[#D0082B]">Highlights</span>
+          </h2>
+          <p className="mt-2 text-sm text-white/75">
+            Discover → Plan → Deliver → Support
+          </p>
+
+          <div className="relative mt-12 flex h-[380px] items-center justify-center sm:h-[440px]">
+            {/* Left Circular Arrow */}
+            <button
+              type="button"
+              onClick={prevHighlight}
+              aria-label="Previous highlight"
+              className="absolute left-4 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-[#0B1E3A]/60 text-lg font-bold text-white backdrop-blur-sm transition-colors hover:border-[#D0082B] hover:bg-[#D0082B] sm:left-[18%] lg:left-[28%]"
+            >
+              &#8249;
+            </button>
+
+            {/* Right Circular Arrow */}
+            <button
+              type="button"
+              onClick={nextHighlight}
+              aria-label="Next highlight"
+              className="absolute right-4 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-[#0B1E3A]/60 text-lg font-bold text-white backdrop-blur-sm transition-colors hover:border-[#D0082B] hover:bg-[#D0082B] sm:right-[18%] lg:right-[28%]"
+            >
+              &#8250;
+            </button>
+
+            {/* Cards */}
+            <div className="relative flex w-full items-center justify-center">
+              {showcaseSlides.map((slide, idx) => {
+                const len = showcaseSlides.length;
+                let offset = idx - activeHighlight;
+                if (offset > len / 2) offset -= len;
+                if (offset < -len / 2) offset += len;
+
+                const isCenter = offset === 0;
+                const absOffset = Math.abs(offset);
+
+                return (
+                  <div
+                    key={slide.alt}
+                    onClick={() => !isCenter && setActiveHighlight(idx)}
+                    role={isCenter ? undefined : "button"}
+                    tabIndex={isCenter ? undefined : 0}
+                    onKeyDown={(e) => {
+                      if (!isCenter && (e.key === "Enter" || e.key === " ")) {
+                        e.preventDefault();
+                        setActiveHighlight(idx);
+                      }
+                    }}
+                    style={{
+                      transform: `translateX(${offset * 290}px) scale(${isCenter ? 1 : 0.88})`,
+                      zIndex: 20 - absOffset * 5,
+                      opacity: isCenter ? 1 : absOffset === 1 ? 0.5 : 0.25,
+                    }}
+                    className={`group absolute overflow-hidden rounded-2xl border border-white/15 bg-[#142E46] shadow-2xl transition-all duration-500 ease-out ${isCenter
+                      ? "h-[360px] w-[260px] sm:h-[420px] sm:w-[320px]"
+                      : "h-[320px] w-[240px] cursor-pointer blur-[3px] hover:opacity-75 sm:h-[360px] sm:w-[270px]"
+                      }`}
+                  >
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      className={`h-full w-full object-cover grayscale transition-all duration-500 ${isCenter ? "group-hover:grayscale-0" : ""
+                        }`}
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1E3A]/90 via-transparent to-transparent"
+                      aria-hidden="true"
+                    />
+                    {isCenter && (
+                      <h3 className="absolute inset-x-4 bottom-5 text-center text-lg font-extrabold text-white sm:text-xl">
+                        {slide.alt}
+                      </h3>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. LET'S WORK TOGETHER CTA */}
+      <section className="w-full bg-white py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center justify-between gap-6 rounded-3xl border border-[#142E46]/15 bg-[#0B1E3A]/[0.03] px-8 py-12 text-center sm:flex-row sm:text-left">
+            <div>
+              <h2 className="text-2xl font-extrabold text-[#0B1E3A] sm:text-3xl">
+                Let&apos;s Work <span className="text-[#D0082B]">Together</span>
+              </h2>
+              <p className="mt-2 max-w-lg text-sm text-[#142E46] sm:text-base">
+                Have a project in mind? Tell us what you need, and we&apos;ll
+                help you find the right solution.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#D0082B] px-7 py-3.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#0B1E3A]"
+            >
+              Contact Us
+              <BsArrowRightShort
+                className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

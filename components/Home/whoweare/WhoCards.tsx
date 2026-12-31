@@ -2,25 +2,25 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Award, Globe, Users } from "lucide-react";
+import { BsAwardFill, BsGlobe2, BsPeopleFill } from "react-icons/bs";
 
 const features = [
   {
-    icon: Award,
+    icon: BsAwardFill,
     title: "MSME Certified",
     description:
       "Recognized as a registered MSME, ensuring compliance, credibility, and quality-driven service delivery across every project we undertake.",
     href: "/about",
   },
   {
-    icon: Globe,
+    icon: BsGlobe2,
     title: "PAN India Presence",
     description:
       "Extensive service coverage across India with proven experience in government, corporate, and institutional technology initiatives.",
     href: "/clients",
   },
   {
-    icon: Users,
+    icon: BsPeopleFill,
     title: "Expert Team",
     description:
       "A dedicated team of skilled professionals delivering reliable, scalable, and practical software, GIS, and digital solutions.",
@@ -76,7 +76,6 @@ export default function WhoCards() {
               <div className="relative inline-flex items-center transition-transform duration-300 group-hover:-translate-y-0.5">
                 <IconComponent
                   className="h-9 w-9 text-[#0B1E3A]"
-                  strokeWidth={1.6}
                   aria-hidden="true"
                 />
                 <span

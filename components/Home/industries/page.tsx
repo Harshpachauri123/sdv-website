@@ -2,89 +2,89 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  Briefcase,
-  Building2,
-  GraduationCap,
-  HeartHandshake,
-  Home,
-  Landmark,
-  MapPin,
-  Rocket,
-  ShoppingBag,
-  Sprout,
-  Stethoscope,
-  Utensils,
-} from "lucide-react";
+  BsBagFill,
+  BsBank2,
+  BsBriefcaseFill,
+  BsBuildingFill,
+  BsGeoAltFill,
+  BsHeartPulseFill,
+  BsHouseFill,
+  BsMortarboardFill,
+  BsPeopleFill,
+  BsRocketTakeoffFill,
+  BsTreeFill,
+} from "react-icons/bs";
+import { FaUtensils } from "react-icons/fa6";
 
 const industries = [
   {
-    icon: GraduationCap,
+    icon: BsMortarboardFill,
     title: "Education & Training",
     description:
       "School and college management systems, e-learning portals, skill-training programmes, and student data tools.",
   },
   {
-    icon: Landmark,
+    icon: BsBank2,
     title: "Government & Local Bodies",
     description:
       "Citizen portals, digital records, survey management, and monitoring dashboards for public programmes.",
   },
   {
-    icon: Building2,
+    icon: BsBuildingFill,
     title: "Sanitation & Public Services",
     description:
       "Field surveys, digital tracking, and reporting tools for cleanliness and community programmes.",
   },
   {
-    icon: MapPin,
+    icon: BsGeoAltFill,
     title: "Urban Planning & Infrastructure",
     description:
       "GIS mapping, asset and property records, and location-based dashboards for better planning.",
   },
   {
-    icon: Stethoscope,
+    icon: BsHeartPulseFill,
     title: "Healthcare",
     description:
       "Appointment and patient record systems, data digitization, and simple dashboards for clinics and hospitals.",
   },
   {
-    icon: ShoppingBag,
+    icon: BsBagFill,
     title: "Retail & E-commerce",
     description:
       "Online stores, inventory and billing tools, and SEO to bring more customers to your shop.",
   },
   {
-    icon: Home,
+    icon: BsHouseFill,
     title: "Real Estate",
     description:
       "Property listing websites, lead management systems, and map-based project and plot visualization.",
   },
   {
-    icon: HeartHandshake,
+    icon: BsPeopleFill,
     title: "NGOs & Social Sector",
     description:
       "Survey and impact data collection, beneficiary management, and clear reports for donors and partners.",
   },
   {
-    icon: Sprout,
+    icon: BsTreeFill,
     title: "Agriculture & Rural Development",
     description:
       "Field data collection, land and crop mapping, and digital tools for farmers and rural programmes.",
   },
   {
-    icon: Utensils,
+    icon: FaUtensils,
     title: "Hospitality & Food Business",
     description:
       "Booking and ordering systems, menu websites, and local SEO for restaurants, hotels, and cafes.",
   },
   {
-    icon: Rocket,
+    icon: BsRocketTakeoffFill,
     title: "Startups & MSMEs",
     description:
       "MVP development, business websites, UI/UX design, and affordable IT consulting to launch and grow.",
   },
   {
-    icon: Briefcase,
+    icon: BsBriefcaseFill,
     title: "Corporate & Professional Services",
     description:
       "Internal dashboards, workflow automation, dedicated IT staff, and research and reporting support.",
@@ -174,7 +174,6 @@ export default function IndustriesSection() {
                 <div className="relative inline-flex w-fit items-center">
                   <Icon
                     className="h-8 w-8 text-[#0B1E3A] transition-colors duration-200 group-hover:text-[#D0082B]"
-                    strokeWidth={1.6}
                     aria-hidden="true"
                   />
                   <span
