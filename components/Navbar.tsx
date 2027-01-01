@@ -191,8 +191,8 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 font-sans antialiased sm:px-6">
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border px-5 py-2 backdrop-blur-xl transition-all duration-300 sm:px-7 sm:py-1.5 ${isScrolled
-          ? "border-white/20 bg-[#0B1E3A]/90 shadow-2xl"
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border px-5 py-2 backdrop-blur-xl transition-all duration-300 sm:px-7 sm:py-1.5 ${isScrolled || pathname === "/gallery" || pathname.startsWith("/packages")
+          ? "border-white/20 bg-[#0B1E3A]/92 shadow-2xl"
           : "border-white/15 bg-[#0B1E3A]/55 shadow-lg"
           }`}
       >
@@ -205,6 +205,10 @@ export default function Navbar() {
             className="h-12 w-auto object-contain sm:h-14"
             src="/logo-white-transparent.png"
             alt="SDV Edutech Logo"
+            style={{
+              filter:
+                "brightness(0) saturate(100%) invert(13%) sepia(95%) saturate(6000%) hue-rotate(344deg) brightness(82%) contrast(105%)",
+            }}
           />
         </a>
 

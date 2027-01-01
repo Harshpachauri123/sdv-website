@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -19,37 +19,37 @@ import {
 
 const featuresList = [
   {
-    icon: <FiLayers className="h-6 w-6 text-orange-500" />,
+    icon: <FiLayers className="h-6 w-6 text-[#D0082B]" />,
     title: "Connected Business Modules",
     description:
       "Bring ERP, CRM, customer portals, and other core operations together in one tailored platform.",
   },
   {
-    icon: <FiUsers className="h-6 w-6 text-orange-500" />,
+    icon: <FiUsers className="h-6 w-6 text-[#D0082B]" />,
     title: "Flexible Access Controls",
     description:
       "Set up roles and access for teams, branches, administrators, and customer groups.",
   },
   {
-    icon: <FiDatabase className="h-6 w-6 text-orange-500" />,
+    icon: <FiDatabase className="h-6 w-6 text-[#D0082B]" />,
     title: "Reliable Data Foundation",
     description:
       "Structure your data and services to support growing workloads and connected systems.",
   },
   {
-    icon: <FiLink className="h-6 w-6 text-orange-500" />,
+    icon: <FiLink className="h-6 w-6 text-[#D0082B]" />,
     title: "Third-party Integrations",
     description:
       "Connect payment, messaging, accounting, shipping, and other business tools through APIs.",
   },
   {
-    icon: <FiCloud className="h-6 w-6 text-orange-500" />,
+    icon: <FiCloud className="h-6 w-6 text-[#D0082B]" />,
     title: "Cloud and Release Setup",
     description:
       "Plan cloud hosting, automated deployments, backups, and ongoing platform monitoring.",
   },
   {
-    icon: <FiShield className="h-6 w-6 text-orange-500" />,
+    icon: <FiShield className="h-6 w-6 text-[#D0082B]" />,
     title: "Security Built into Delivery",
     description:
       "Include access policies, protected data, and activity tracking in the platform plan.",
@@ -82,7 +82,7 @@ export default function PremiumSoftwarePackage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#F8FAFC] font-sans text-slate-800 selection:bg-orange-500 selection:text-white">
+    <div className="relative min-h-screen bg-[#F8FAFC] font-sans text-[#0B1E3A] selection:bg-[#D0082B] selection:text-white">
       <main className="relative z-10 mx-auto max-w-7xl space-y-20 px-4 py-10 sm:px-6 lg:px-8">
         <PackageHero
           category="Software"
@@ -98,11 +98,11 @@ export default function PremiumSoftwarePackage() {
         <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-8">
             <div>
-              <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-600">
+              <span className="rounded-full bg-[#FFE4E8] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#D0082B]">
                 What’s Included
               </span>
-              <h2 className="mt-2 text-3xl font-extrabold text-slate-900">
-                Premium Software <span className="text-orange-500">Features</span>
+              <h2 className="mt-2 text-3xl font-extrabold text-[#0B1E3A]">
+                Premium Software <span className="text-[#D0082B]">Features</span>
               </h2>
               <p className="mt-1 text-slate-500">
                 Connected modules, integrations, and delivery planned around your organization.
@@ -113,13 +113,13 @@ export default function PremiumSoftwarePackage() {
               {featuresList.map((feature) => (
                 <article
                   key={feature.title}
-                  className="group flex space-x-4 rounded-2xl border border-slate-100 bg-white p-5 text-slate-800 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-orange-500 hover:bg-orange-500 hover:text-white hover:shadow-lg"
+                  className="group flex space-x-4 rounded-2xl border border-slate-100 bg-white p-5 text-[#0B1E3A] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#D0082B] hover:bg-[#D0082B] hover:text-white hover:shadow-lg"
                 >
-                  <div className="h-fit rounded-xl bg-orange-50 p-3 transition-colors group-hover:bg-white/20 group-hover:text-white [&>svg]:transition-colors [&>svg]:group-hover:text-white">
+                  <div className="h-fit rounded-xl bg-[#FFF1F3] p-3 transition-colors group-hover:bg-white/20 group-hover:text-white [&>svg]:transition-colors [&>svg]:group-hover:text-white">
                     {feature.icon}
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-800 transition-colors group-hover:text-white">
+                    <h3 className="text-base font-bold text-[#0B1E3A] transition-colors group-hover:text-white">
                       {feature.title}
                     </h3>
                     <p className="mt-1 text-sm leading-snug text-slate-500 transition-colors group-hover:text-orange-100">
@@ -131,7 +131,7 @@ export default function PremiumSoftwarePackage() {
             </div>
           </div>
 
-          <aside className="relative overflow-hidden rounded-3xl border border-indigo-700 bg-white p-7 shadow-xl lg:col-span-4 lg:p-8">
+          <aside className="relative overflow-hidden rounded-3xl border-2 border-[#D0082B] bg-white p-7 shadow-xl transition-all duration-300 hover:bg-[#FFE4E8] lg:col-span-4 lg:p-8">
             <div className="mb-4 flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-800 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-white">
                 <FiLayers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -183,11 +183,11 @@ export default function PremiumSoftwarePackage() {
 
         <section className="space-y-12">
           <div>
-            <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-600">
+            <span className="rounded-full bg-[#FFE4E8] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#D0082B]">
               Full Feature List
             </span>
-            <h2 className="mt-2 text-3xl font-extrabold text-slate-900">
-              Everything You <span className="text-orange-500">Get</span>
+            <h2 className="mt-2 text-3xl font-extrabold text-[#0B1E3A]">
+              Everything You <span className="text-[#D0082B]">Get</span>
             </h2>
           </div>
 
@@ -195,7 +195,7 @@ export default function PremiumSoftwarePackage() {
             {includedItems.map((item) => (
               <div key={item} className="flex items-center font-medium text-slate-700">
                 <FiCheckCircle
-                  className="mr-3 h-5 w-5 shrink-0 text-orange-500"
+                  className="mr-3 h-5 w-5 shrink-0 text-[#D0082B]"
                   aria-hidden="true"
                 />
                 {item}
@@ -203,7 +203,7 @@ export default function PremiumSoftwarePackage() {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-6">
+          <div className="rounded-2xl border border-dashed border-slate-200 transition-all duration-300 hover:border-[#D0082B]/40 hover:bg-[#FFF1F3] bg-slate-50 p-6">
             <p className="mb-4 text-xs font-bold uppercase tracking-wider text-slate-400">
               Available as Separately Scoped Work
             </p>
@@ -220,9 +220,9 @@ export default function PremiumSoftwarePackage() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-orange-200 bg-orange-50/50 p-6 sm:flex-row sm:p-8">
+          <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#D0082B]/25 bg-[#FFF1F3]/50 p-6 sm:flex-row sm:p-8">
             <div>
-              <h3 className="text-lg font-bold text-slate-900">
+              <h3 className="text-lg font-bold text-[#0B1E3A]">
                 Planning a larger platform rollout?
               </h3>
               <p className="text-sm text-slate-600">
@@ -231,14 +231,14 @@ export default function PremiumSoftwarePackage() {
             </div>
             <Link
               href="/contact"
-              className="flex shrink-0 items-center rounded-xl bg-orange-500 px-6 py-3 font-bold text-white shadow-md transition-all hover:bg-orange-600"
+              className="flex shrink-0 items-center rounded-xl bg-[#D0082B] px-6 py-3 font-bold text-white shadow-md transition-all hover:bg-[#b00623]"
             >
               Plan Your Project <FiArrowRight className="ml-2" aria-hidden="true" />
             </Link>
           </div>
         </section>
 
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-500 via-orange-600 to-slate-900 p-10 text-center text-white shadow-2xl sm:p-16">
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#D0082B] via-[#b00623] to-slate-900 p-10 text-center text-white shadow-2xl sm:p-16">
           <div className="relative z-10 mx-auto max-w-2xl space-y-6">
             <h2 className="text-3xl font-extrabold leading-tight sm:text-5xl">
               Ready to Build Your Platform?
@@ -249,7 +249,7 @@ export default function PremiumSoftwarePackage() {
             <div className="flex flex-col justify-center gap-4 pt-4 sm:flex-row">
               <Link
                 href="/contact"
-                className="flex items-center justify-center rounded-full bg-white px-8 py-4 font-bold text-orange-600 shadow-lg transition-all hover:bg-orange-50"
+                className="flex items-center justify-center rounded-full bg-white px-8 py-4 font-bold text-[#D0082B] shadow-lg transition-all hover:bg-[#FFF1F3]"
               >
                 Discuss Premium Software <FiArrowRight className="ml-2" aria-hidden="true" />
               </Link>
@@ -266,7 +266,7 @@ export default function PremiumSoftwarePackage() {
 
       <button
         onClick={scrollToTop}
-        className="fixed bottom-6 right-6 z-50 rounded-full bg-slate-900 p-3.5 text-white shadow-2xl transition-colors hover:bg-orange-500"
+        className="fixed bottom-6 right-6 z-50 rounded-full bg-[#0B1E3A] p-3.5 text-white shadow-2xl transition-colors hover:bg-[#D0082B]"
         aria-label="Scroll to top"
       >
         <FiArrowUp className="h-5 w-5" aria-hidden="true" />
