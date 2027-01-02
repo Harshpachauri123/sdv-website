@@ -108,11 +108,11 @@ const team = [
 ];
 
 const showcaseSlides = [
-  { src: "/sbm.png", alt: "Sanitation & Public Services" },
-  { src: "/gispro.png", alt: "GIS Mapping Platform" },
-  { src: "/companypro.png", alt: "SDV Edutech Solutions" },
-  { src: "/softwarepro.png", alt: "Custom Software" },
-  { src: "/consultingservice.png", alt: "IT Consulting" },
+  { src: "/highlights/sanitation.jpg", alt: "Sanitation & Public Services" },
+  { src: "/highlights/gis-mapping.jpg", alt: "GIS Mapping Platform" },
+  { src: "/highlights/smart-classroom.jpg", alt: "SDV Edutech Solutions" },
+  { src: "/highlights/custom-software.jpg", alt: "Custom Software" },
+  { src: "/highlights/it-consulting.jpg", alt: "IT Consulting" },
 ];
 
 const heroCards = [
@@ -376,23 +376,24 @@ export default function AboutPage() {
 
               <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
                 <p>
-                  Since 2021, SDV Edutech has been empowering organizations with
-                  technology, geospatial intelligence and data-driven solutions
-                  for sustainable growth. With 5+ years of experience, we help
-                  our clients turn ideas and information into practical tools
-                  that improve the way they learn, communicate and work.
+                  Behind every lasting company is a clear thought, purpose,
+                  and story that shapes its goals. Founded in 2021 with that mindset,
+                  SDV Edutech Pvt. Ltd. is a multidisciplinary technology and
+                  consultancy company. Over the past four years, we have delivered
+                  government IT, Solid Waste Management (SWM), GIS surveys,
+                  consultancy services, and other public-sector projects.
                 </p>
                 <p>
-                  We are an innovator in educational technology, producing
-                  digital communication tools such as Smart Interactive Podiums,
-                  Interactive Touch Tables and a range of Digital Kiosks. Every
-                  solution is designed with usability and reliability in mind,
-                  to meet and exceed market expectations.
+                  Alongside our public-sector work, we provide end-to-end
+                  IT solutions for private-sector clients—from planning and
+                  development to deployment and ongoing support—so your
+                  organization is not just ready for the future, it is already there.
                 </p>
                 <p>
-                  We are committed to transforming learning with Smart
-                  Educational Tools. We also see digital ergonomic systems as an
-                  essential part of communication in today&apos;s digital age.
+                  By bringing technology and skilled manpower together responsibly,
+                  we solve real operational challenges for our clients.
+                  Over the last four years, these projects have also enabled us to
+                  create numerous employment opportunities.
                 </p>
               </div>
 
@@ -438,20 +439,11 @@ export default function AboutPage() {
                 Mission &amp; Vision
               </p>
               <h2 className="mt-3 text-3xl font-extrabold leading-tight text-[#0B1E3A] sm:text-4xl">
-                We&apos;re designing a smarter way to grow
+                Mission
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
-                <strong className="text-[#0B1E3A]">Mission:</strong> To empower
-                schools, institutions and organizations with practical,
-                high-quality technology that helps them teach, communicate and
-                work smarter.
-              </p>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
-                We start by understanding each client&apos;s needs, then deliver
-                solutions that are easy to use and built to last. From smart
-                podiums and touch tables to digital kiosks and data-driven
-                services, our goal is to turn technology into real, everyday
-                results.
+                To empower public infrastructure, private businesses, and communities through innovative,
+                scalable IT, SWM, and GIS solutions alongside sustained employment generation.
               </p>
               <ul className="mt-5 space-y-2.5">
                 {[
@@ -492,21 +484,13 @@ export default function AboutPage() {
             </div>
             <div className="order-1 lg:order-2 lg:col-span-6 lg:pl-8">
               <h3 className="text-2xl font-extrabold leading-tight text-[#0B1E3A] sm:text-4xl">
-                Making it easy to say{" "}
-                <span className="text-[#D0082B]">&ldquo;yes&rdquo;</span>
+                Vision
               </h3>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
-                <strong className="text-[#0B1E3A]">Vision:</strong> To be a
-                trusted technology partner, known for excellence, integrity and
-                innovation in digital learning and communication.
+                To deliver
+                ⁠efficient, accurate, and dependable technology, GIS survey, consultancy, and end-to-end IT solutions for government departments and private enterprises while creating meaningful employment opportunities.
               </p>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
-                We see a future where every classroom and workplace has access
-                to tools that make information clear, interactive and engaging.
-                We want clients to choose us with confidence and stay with us
-                because we keep our promises. Every project is backed by clear
-                communication, honest timelines and long-term care.
-              </p>
+
               <ul className="mt-5 space-y-2.5">
                 {[
                   { title: "Trust:", text: "Honest advice and transparent commitments." },
@@ -524,28 +508,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Compact Values Row */}
-          <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-4 lg:grid-cols-8">
-            {values.map((val) => {
-              const Icon = val.icon;
-              return (
-                <div
-                  key={val.title}
-                  className="rounded-2xl border border-[#142E46]/15 bg-white p-5 transition-colors hover:border-[#D0082B]"
-                >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#D0082B]/10 text-[#D0082B]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h4 className="mt-3 text-base font-bold text-[#0B1E3A]">
-                    {val.title}
-                  </h4>
-                  <p className="mt-1 text-xs leading-relaxed text-[#142E46]">
-                    {val.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+
         </div>
       </section>
 
@@ -582,10 +545,7 @@ export default function AboutPage() {
                     SDV Edutech Pvt. Ltd.
                   </p>
                   <p className="mt-3 text-xs leading-relaxed text-white/90 sm:text-sm">
-                    &ldquo;We started SDV Edutech to make useful technology a
-                    part of everyday learning and work. Our aim is simple: build
-                    solutions that people find easy to use and can rely
-                    on.&rdquo;
+                    &ldquo;We started SDV Edutech to make useful, dependable technology a part of everyday public services and business operations. Our aim is simple: build solutions people can rely on while creating meaningful employment opportunities.&rdquo;
                   </p>
                 </div>
               </div>
@@ -597,17 +557,17 @@ export default function AboutPage() {
                 {
                   icon: BsCompassFill,
                   title: "Where it all began",
-                  desc: "Since 2021, SDV Edutech has been helping organizations with technology, geospatial intelligence and data-driven solutions that support sustainable growth.",
+                  desc: "Since 2021, SDV Edutech has been helping organizations with technology, geospatial intelligence, and data-driven solutions that support sustainable growth.",
                 },
                 {
                   icon: BsDisplayFill,
-                  title: "Making smart learning accessible",
-                  desc: "Through Smart Interactive Podiums, Interactive Touch Tables and Digital Kiosks, we help institutions make teaching and communication more engaging and effective.",
+                  title: "Delivering across public and private sectors",
+                  desc: "Over the past four years, we have executed government IT, Solid Waste Management (SWM), and other public-sector projects, provided end-to-end IT solutions to private-sector clients, and created numerous employment opportunities.",
                 },
                 {
                   icon: BsRocketTakeoffFill,
                   title: "Where we're going",
-                  desc: "We aim to be a trusted technology partner for digital learning and communication, known for quality, innovation and long-term support.",
+                  desc: "We aim to be a trusted technology partner for government IT, SWM, and end-to-end digital solutions, known for quality, innovation, long-term support, and job creation.",
                 },
               ].map((block) => {
                 const Icon = block.icon;

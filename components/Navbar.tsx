@@ -51,7 +51,7 @@ const serviceGroups = [
     label: "SOFTWARE ENGINEERING",
     links: [
       { label: "Website Development", desc: "Full Stack Systems", href: "/services", icon: BsGlobe2 },
-      { label: "Mobile App Development", desc: "Native & Hybrid Apps", href: "/services", icon: BsPhoneFill },
+      { label: "Mobile App Development", desc: "Native & Hybrid Apps", href: "/services/mobile-app-development", icon: BsPhoneFill },
       { label: "Software Development", desc: "Custom Enterprise Tools", href: "/services", icon: BsCodeSquare },
       { label: "Blockchain Development", desc: "Smart contracts & dApps", href: "/services", icon: BsLayersFill },
     ],
