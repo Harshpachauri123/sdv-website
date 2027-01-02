@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BsArrowRightShort,
   BsAwardFill,
@@ -192,13 +192,87 @@ export default function AboutPage() {
   const nextHighlight = () =>
     setActiveHighlight((c) => (c + 1) % showcaseSlides.length);
 
+  // Auto-advance "Our Work & Highlights" carousel every 3 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveHighlight((c) => (c + 1) % showcaseSlides.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const stickyOuterRef = useRef<HTMLDivElement>(null);
+  const stickyViewportRef = useRef<HTMLDivElement>(null);
+  const cardTrackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateHorizontalScroll = () => {
+      const outer = stickyOuterRef.current;
+      const viewport = stickyViewportRef.current;
+      const track = cardTrackRef.current;
+      if (!outer || !viewport || !track) return;
+
+      const outerRect = outer.getBoundingClientRect();
+      const scrollable = Math.max(1, outer.offsetHeight - viewport.offsetHeight);
+      const progress = Math.max(0, Math.min(1, -outerRect.top / scrollable));
+
+      const sidePadding = window.innerWidth >= 640 ? 48 : 24;
+      const maxTranslate = Math.max(
+        0,
+        track.scrollWidth - viewport.clientWidth + sidePadding
+      );
+
+      track.style.transform = `translate3d(${-progress * maxTranslate}px, 0, 0)`;
+
+      // Apply smooth curved arc + subtle tilt to each card based on distance from viewport center
+      const viewportCenter = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
+      const cards = track.querySelectorAll<HTMLElement>("[data-sticky-card]");
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.left + rect.width / 2;
+        const normalized = Math.max(
+          -1.6,
+          Math.min(1.6, (cardCenter - viewportCenter) / (viewport.clientWidth * 0.5))
+        );
+        const arcY = normalized * normalized * 78;
+        const tilt = normalized * 12;
+        const scale = 1 - Math.min(0.14, Math.abs(normalized) * 0.07);
+        card.style.transform = `translate3d(0, ${arcY}px, 0) rotate(${tilt}deg) scale(${scale})`;
+      });
+
+      setScrollProgress(progress);
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateHorizontalScroll);
+    };
+
+    const resizeObserver = new ResizeObserver(onScroll);
+    if (stickyViewportRef.current) resizeObserver.observe(stickyViewportRef.current);
+    if (cardTrackRef.current) resizeObserver.observe(cardTrackRef.current);
+
+    updateHorizontalScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
-    <main className="w-full overflow-x-hidden bg-white font-sans text-[#0B1E3A]">
-      {/* 1. HERO — Interactive 5-Card Fanned Deck (Click Any Card to Show) */}
-      <section className="relative w-full overflow-hidden bg-[#0B1E3A]/[0.04] pb-20 pt-28 sm:pb-24 sm:pt-36">
+    <main className="w-full overflow-x-clip bg-white font-sans text-[#0B1E3A]">
+      {/* 1. HERO — Intro Heading */}
+      <section className="relative w-full bg-[#0B1E3A]/[0.04] pb-2 pt-28 sm:pb-4 sm:pt-32">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Top Centered Hero Heading (SDV Edutech Content) */}
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0B1E3A] sm:text-5xl">
               Your goals, <span className="text-[#D0082B]">our expertise</span>
               <br />
@@ -219,114 +293,104 @@ export default function AboutPage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Interactive Fanned Deck */}
-          <div className="relative mx-auto flex h-[430px] max-w-5xl items-center justify-center sm:h-[390px]">
-            {heroCards.map((card, idx) => {
-              const offset = idx - activeHero;
-              const absOffset = Math.abs(offset);
-              const isActive = offset === 0;
-
-              const translateX = offset * 135;
-              const rotate = offset * 6;
-              const scale = isActive ? 1 : absOffset === 1 ? 0.84 : 0.72;
-              const zIndex = 30 - absOffset * 10;
-
-              return (
-                <div
-                  key={card.eyebrow}
-                  onClick={() => !isActive && setActiveHero(idx)}
-                  role={isActive ? undefined : "button"}
-                  tabIndex={isActive ? undefined : 0}
-                  onKeyDown={(e) => {
-                    if (!isActive && (e.key === "Enter" || e.key === " ")) {
-                      e.preventDefault();
-                      setActiveHero(idx);
-                    }
-                  }}
-                  aria-label={isActive ? undefined : `Show ${card.eyebrow}`}
-                  style={{
-                    transform: `translateX(${translateX}px) rotate(${rotate}deg) scale(${scale})`,
-                    zIndex,
-                  }}
-                  className={`absolute flex min-h-[360px] w-[90%] max-w-[600px] items-center overflow-hidden rounded-2xl border bg-white p-6 shadow-[0_24px_60px_rgba(11,30,58,0.16)] transition-all duration-500 ease-out sm:min-h-[360px] sm:p-8 ${isActive
-                    ? "border-[#142E46]/15 opacity-100"
-                    : "cursor-pointer border-[#142E46]/10 opacity-80 hover:opacity-95"
-                    }`}
-                >
-                  <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-                    {/* Left Content */}
-                    <div className="sm:col-span-6">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D0082B]">
-                        {card.eyebrow}
-                      </p>
-                      <h1 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight text-[#0B1E3A] sm:text-[1.75rem]">
-                        {card.titleBefore}{" "}
-                        <span className="text-[#D0082B]">{card.highlight}</span>{" "}
-                        {card.titleAfter}
-                      </h1>
-                      <p className="mt-3 text-xs leading-relaxed text-[#142E46] sm:text-[13px]">
-                        {card.desc}
-                      </p>
-                      <div className="mt-5">
-                        <Link
-                          href={card.href}
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#D0082B] px-5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0B1E3A]"
-                        >
-                          {card.cta}
-                          <BsArrowRightShort className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                      </div>
+      {/* 1b. STICKY HORIZONTAL SCROLL ON VERTICAL SCROLL — Showcase Cards */}
+      <div
+        ref={stickyOuterRef}
+        className="relative w-full bg-[#0B1E3A]/[0.04]"
+        style={{ height: `${heroCards.length * 40}vh` }}
+      >
+        <div
+          ref={stickyViewportRef}
+          className="sticky top-0 flex h-[78vh] min-h-[540px] w-full flex-col justify-start overflow-hidden pt-16 sm:pt-20"
+        >
+          <div
+            ref={cardTrackRef}
+            className="flex flex-nowrap items-stretch gap-6 px-6 will-change-transform sm:gap-8 sm:px-12"
+          >
+            {heroCards.map((card, idx) => (
+              <div
+                key={card.eyebrow}
+                data-sticky-card
+                className="flex min-h-[340px] w-[86vw] max-w-[540px] shrink-0 items-center overflow-hidden rounded-2xl border border-[#142E46]/15 bg-white p-6 shadow-[0_24px_60px_rgba(11,30,58,0.14)] will-change-transform sm:min-h-[360px] sm:w-[500px] sm:p-8"
+              >
+                <div className="grid w-full grid-cols-1 items-center gap-6 sm:grid-cols-12">
+                  {/* Left Content */}
+                  <div className="sm:col-span-6">
+                    <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#D0082B]">
+                      <span className="text-[#0B1E3A]/35">0{idx + 1}</span>
+                      {card.eyebrow}
+                    </p>
+                    <h2 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight text-[#0B1E3A] sm:text-[1.75rem]">
+                      {card.titleBefore}{" "}
+                      <span className="text-[#D0082B]">{card.highlight}</span>{" "}
+                      {card.titleAfter}
+                    </h2>
+                    <p className="mt-3 text-xs leading-relaxed text-[#142E46] sm:text-[13px]">
+                      {card.desc}
+                    </p>
+                    <div className="mt-5">
+                      <Link
+                        href={card.href}
+                        className="inline-flex items-center gap-1 rounded-full bg-[#D0082B] px-5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0B1E3A]"
+                      >
+                        {card.cta}
+                        <BsArrowRightShort className="h-4 w-4" aria-hidden="true" />
+                      </Link>
                     </div>
+                  </div>
 
-                    {/* Right Taller Image */}
-                    <div className="relative hidden justify-center sm:col-span-6 sm:flex">
-                      <div
-                        className="pointer-events-none absolute -right-4 -top-4 h-28 w-28 rounded-full bg-[#0B1E3A]/10"
-                        aria-hidden="true"
+                  {/* Right Image */}
+                  <div className="relative hidden justify-center sm:col-span-6 sm:flex">
+                    <div
+                      className="pointer-events-none absolute -right-4 -top-4 h-28 w-28 rounded-full bg-[#0B1E3A]/10"
+                      aria-hidden="true"
+                    />
+                    <div
+                      className="pointer-events-none absolute -bottom-4 -left-4 h-20 w-20 rounded-full bg-[#D0082B]/15"
+                      aria-hidden="true"
+                    />
+                    <div className="relative w-full overflow-hidden rounded-xl border-2 border-white bg-[#142E46] shadow-md">
+                      <img
+                        src={card.image}
+                        alt={card.eyebrow}
+                        className="h-60 w-full origin-top scale-[1.14] object-cover object-top sm:h-64"
                       />
-                      <div
-                        className="pointer-events-none absolute -bottom-4 -left-4 h-20 w-20 rounded-full bg-[#D0082B]/15"
-                        aria-hidden="true"
-                      />
-                      <div className="relative w-full overflow-hidden rounded-xl border-2 border-white bg-[#142E46] shadow-md">
-                        <img
-                          src={card.image}
-                          alt={card.eyebrow}
-                          className="h-60 w-full origin-top scale-[1.14] object-cover object-top sm:h-64"
-                        />
-                        <div className="absolute left-2 top-2 rounded-lg bg-[#D0082B] px-2.5 py-1 text-white shadow">
-                          <p className="text-xs font-extrabold leading-none">
-                            {card.badgeValue}
-                          </p>
-                          <p className="text-[9px] font-semibold uppercase tracking-wider text-white/90">
-                            {card.badgeLabel}
-                          </p>
-                        </div>
+                      <div className="absolute left-2 top-2 rounded-lg bg-[#D0082B] px-2.5 py-1 text-white shadow">
+                        <p className="text-xs font-extrabold leading-none">
+                          {card.badgeValue}
+                        </p>
+                        <p className="text-[9px] font-semibold uppercase tracking-wider text-white/90">
+                          {card.badgeLabel}
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-
-          {/* Clickable Dots Indicator */}
-          <div className="mt-6 flex items-center justify-center gap-2">
-            {heroCards.map((card, idx) => (
-              <button
-                key={card.eyebrow}
-                type="button"
-                onClick={() => setActiveHero(idx)}
-                aria-label={`Select ${card.eyebrow}`}
-                className={`h-2 rounded-full transition-all duration-300 ${idx === activeHero
-                  ? "w-7 bg-[#D0082B]"
-                  : "w-2 bg-[#142E46]/25 hover:bg-[#142E46]/50"
-                  }`}
-              />
+              </div>
             ))}
           </div>
+
+          {/* Horizontal Scroll Progress Indicator */}
+          <div className="mx-auto mt-10 flex w-48 items-center gap-3 sm:w-64">
+            <span className="text-[11px] font-bold text-[#0B1E3A]/60">01</span>
+            <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#0B1E3A]/15">
+              <div
+                className="h-full rounded-full bg-[#D0082B] transition-transform duration-75 ease-out origin-left"
+                style={{ transform: `scaleX(${Math.max(0.08, scrollProgress)})` }}
+              />
+            </div>
+            <span className="text-[11px] font-bold text-[#0B1E3A]/60">
+              0{heroCards.length}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <section className="hidden">
+        <div>
 
           {/* 6-Column Stats Strip (Reference Image 2 Style — Light Theme)
           <div className="mx-auto mt-12 grid max-w-6xl grid-cols-2 divide-y divide-[#142E46]/15 rounded-2xl border border-[#142E46]/15 bg-white px-4 py-6 shadow-sm sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-y-0">
@@ -488,7 +552,7 @@ export default function AboutPage() {
               </h3>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#142E46] sm:text-[15px]">
                 To deliver
-                ⁠efficient, accurate, and dependable technology, GIS survey, consultancy, and end-to-end IT solutions for government departments and private enterprises while creating meaningful employment opportunities.
+                efficient, accurate, and dependable technology, GIS survey, consultancy, and end-to-end IT solutions for government departments and private enterprises while creating meaningful employment opportunities.
               </p>
 
               <ul className="mt-5 space-y-2.5">
